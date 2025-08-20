@@ -1,0 +1,1 @@
+<img class="shadow rounded m-1" src="{{ asset('assets/brand/logo.png') }}" alt="Exora Elights" width="150" class="me-2 rounded">
