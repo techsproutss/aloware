@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Exvora Elite - Premium Stailness Steel Products from India to World')
+@section('title', 'Aloware - Premium Stainless Steel Cookware from India to World')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/website/css/homepage.css') }}">
@@ -14,73 +14,73 @@
                 <div id="heroCategoryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
                     <div class="carousel-inner">
                         @php
-                            // Use actual categories or fallback to sample data
+                            // Updated categories based on Aloware product catalogue
                             $heroCategoriesDisplay = $categories ?? collect();
                             if ($heroCategoriesDisplay->isEmpty()) {
                                 $heroCategoriesDisplay = collect([
                                     (object) [
                                         'id' => 1,
-                                        'name' => 'Pooja Thali Sets',
-                                        'description' => 'Traditional spiritual essentials',
+                                        'name' => 'Classic Cookers',
+                                        'description' => 'Traditional pressure cookers for daily cooking',
                                         'image' => '',
-                                        'products_count' => 25,
-                                        'slug' => 'pooja-thali-sets',
+                                        'products_count' => 2,
+                                        'slug' => 'classic-cookers',
                                     ],
                                     (object) [
                                         'id' => 2,
-                                        'name' => 'Copper Items',
-                                        'description' => 'Premium copper collection',
+                                        'name' => 'Contura Cookers',
+                                        'description' => 'Advanced pressure cookers with safety features',
                                         'image' => '',
-                                        'products_count' => 18,
-                                        'slug' => 'copper-items',
+                                        'products_count' => 2,
+                                        'slug' => 'contura-cookers',
                                     ],
                                     (object) [
                                         'id' => 3,
-                                        'name' => 'Stainless Steel',
-                                        'description' => 'Durable steel products',
+                                        'name' => 'Kadhai Collection',
+                                        'description' => 'Tri-ply stainless steel kadhai without lid',
                                         'image' => '',
-                                        'products_count' => 32,
-                                        'slug' => 'stainless-steel',
+                                        'products_count' => 5,
+                                        'slug' => 'kadhai-collection',
                                     ],
                                     (object) [
                                         'id' => 4,
-                                        'name' => 'Brass Decoratives',
-                                        'description' => 'Elegant brass items',
+                                        'name' => 'Fry Pans',
+                                        'description' => 'Premium non-stick frying pans',
                                         'image' => '',
-                                        'products_count' => 15,
-                                        'slug' => 'brass-decoratives',
+                                        'products_count' => 3,
+                                        'slug' => 'fry-pans',
                                     ],
                                     (object) [
                                         'id' => 5,
-                                        'name' => 'German Silver',
-                                        'description' => 'Premium silver collection',
+                                        'name' => 'Sauce Pans',
+                                        'description' => 'Perfect for making sauces and gravies',
                                         'image' => '',
-                                        'products_count' => 12,
-                                        'slug' => 'german-silver',
+                                        'products_count' => 3,
+                                        'slug' => 'sauce-pans',
                                     ],
                                     (object) [
                                         'id' => 6,
-                                        'name' => 'Iron Cookware',
-                                        'description' => 'Traditional cooking essentials',
+                                        'name' => 'Tope Collection',
+                                        'description' => 'Multi-purpose cooking vessels',
                                         'image' => '',
-                                        'products_count' => 20,
-                                        'slug' => 'iron-cookware',
+                                        'products_count' => 5,
+                                        'slug' => 'tope-collection',
                                     ],
                                     (object) [
                                         'id' => 7,
-                                        'name' => 'Gift Sets',
-                                        'description' => 'Perfect for special occasions',
+                                        'name' => 'Tri-Ply Cookware',
+                                        'description' => '3-layer construction for even heating',
                                         'image' => '',
-                                        'products_count' => 8,
-                                        'slug' => 'gift-sets',
+                                        'products_count' => 15,
+                                        'slug' => 'tri-ply-cookware',
                                     ],
                                     (object) [
                                         'id' => 8,
-                                        'name' => 'Storage Solutions',
-                                        'description' => 'Organize with style',
+                                        'name' => 'Professional Sets',
+                                        'description' => 'Complete cookware sets for modern kitchens',
                                         'image' => '',
-                                        'products_count' => 14,
-                                        'slug' => 'storage-solutions',
+                                        'products_count' => 8,
+                                        'slug' => 'professional-sets',
                                     ],
                                 ]);
                             }
@@ -105,7 +105,7 @@
                                                 @else
                                                     <div class="placeholder-image category-placeholder">
                                                         <div>
-                                                            <i class="fas fa-th-large"></i>
+                                                            <i class="fas fa-utensils"></i>
                                                             <div>{{ Str::limit($currentCategory->name, 15) }}</div>
                                                         </div>
                                                     </div>
@@ -142,7 +142,7 @@
                                         @else
                                             <div class="placeholder-image category-placeholder">
                                                 <div>
-                                                    <i class="fas fa-th-large"></i>
+                                                    <i class="fas fa-utensils"></i>
                                                     <div>{{ Str::limit($category->name, 15) }}</div>
                                                 </div>
                                             </div>
@@ -217,7 +217,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Our <span>Products</span></h2>
-                <p>Discover our extensive collection of premium Stailness Steel products</p>
+                <p>Discover our extensive collection of premium tri-ply stainless steel cookware</p>
             </div>
 
             <div class="product-grid">
@@ -229,7 +229,7 @@
                             @else
                                 <div class="placeholder-image" style="width: 100%; height: 100%;">
                                     <div>
-                                        <i class="fas fa-image"></i>
+                                        <i class="fas fa-utensils"></i>
                                         <div style="font-size: 10px;">{{ Str::limit($product->name, 15) }}</div>
                                     </div>
                                 </div>
@@ -255,15 +255,15 @@
                         </div>
                     </div>
                 @empty
-                    <!-- Default products if database is empty -->
+                    <!-- Default products based on Aloware catalogue -->
                     @php
                         $defaultProducts = [
-                            ['name' => 'Metal Tea Light Holder', 'price' => 150, 'icon' => 'fas fa-candle-holder'],
-                            ['name' => 'German Silver Bowl Set', 'price' => 1000, 'icon' => 'fas fa-bowl-rice'],
-                            ['name' => 'Pooja Thali Gift Set', 'price' => 550, 'icon' => 'fas fa-om'],
-                            ['name' => 'Brass Masala Box', 'price' => 800, 'icon' => 'fas fa-box'],
-                            ['name' => 'Copper Water Bottle', 'price' => 799, 'icon' => 'fas fa-bottle-water'],
-                            ['name' => 'Incense Burners', 'price' => 250, 'icon' => 'fas fa-fire'],
+                            ['name' => 'Classic Cooker Prime 3LT', 'price' => 2500, 'icon' => 'fas fa-utensils', 'capacity' => '3 Liter', 'serves' => '2-3'],
+                            ['name' => 'Contura Cooker Grand 5LT', 'price' => 3500, 'icon' => 'fas fa-utensils', 'capacity' => '5 Liter', 'serves' => '3-4'],
+                            ['name' => 'Kadhai Tester 22cm', 'price' => 1800, 'icon' => 'fas fa-circle', 'capacity' => '22cm', 'serves' => '1-2'],
+                            ['name' => 'Fry Pan Prime 22cm', 'price' => 1500, 'icon' => 'fas fa-circle', 'capacity' => '22cm', 'serves' => '2-4'],
+                            ['name' => 'Sauce Pan Prime 18cm', 'price' => 1200, 'icon' => 'fas fa-utensils', 'capacity' => '18cm', 'serves' => '3-4'],
+                            ['name' => 'Tope Feast 24cm', 'price' => 2200, 'icon' => 'fas fa-utensils', 'capacity' => '24cm', 'serves' => '4-5'],
                         ];
                     @endphp
 
@@ -279,6 +279,9 @@
                             </div>
                             <div class="product-content">
                                 <h5 class="product-title">{{ $defaultProduct['name'] }}</h5>
+                                <div class="product-specs">
+                                    <small class="text-muted">{{ $defaultProduct['capacity'] }} | Serves {{ $defaultProduct['serves'] }}</small>
+                                </div>
                                 <div class="product-price">₹ {{ number_format($defaultProduct['price'], 0) }}</div>
                                 <div class="product-actions">
                                     <button class="btn-enquiry"
@@ -305,7 +308,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Product <span>Categories</span></h2>
-                <p>Explore our diverse range of premium Stailness Steel product categories</p>
+                <p>Explore our diverse range of premium tri-ply stainless steel cookware categories</p>
             </div>
 
             <div class="featured-grid">
@@ -317,7 +320,7 @@
                             <div class="placeholder-image"
                                 style="width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px;">
                                 <div style="font-size: 12px;">
-                                    <i class="fas fa-layer-group"></i>
+                                    <i class="fas fa-utensils"></i>
                                     <div>{{ Str::limit($category->name, 10) }}</div>
                                 </div>
                             </div>
@@ -331,28 +334,44 @@
                             Collection</a>
                     </div>
                 @empty
-                    <!-- Default categories if database is empty -->
+                    <!-- Updated default categories based on Aloware catalogue -->
                     @php
                         $defaultCategories = [
                             [
-                                'name' => 'Copper Items',
-                                'description' => 'Traditional copper products for health and wellness',
-                                'icon' => 'fas fa-coins',
-                            ],
-                            [
-                                'name' => 'German Silver Items',
-                                'description' => 'Premium quality German silver products',
-                                'icon' => 'fas fa-medal',
-                            ],
-                            [
-                                'name' => 'Steel Items',
-                                'description' => 'Modern stainless steel kitchenware',
+                                'name' => 'Pressure Cookers',
+                                'description' => 'Classic and Contura cookers for safe, fast cooking',
                                 'icon' => 'fas fa-utensils',
+                                'count' => '4 Products'
                             ],
                             [
-                                'name' => 'Pooja Items',
-                                'description' => 'Traditional religious items',
-                                'icon' => 'fas fa-om',
+                                'name' => 'Tri-Ply Kadhai',
+                                'description' => 'Premium tri-ply construction kadhai without lid',
+                                'icon' => 'fas fa-circle',
+                                'count' => '5 Products'
+                            ],
+                            [
+                                'name' => 'Frying Pans',
+                                'description' => 'Professional grade non-stick frying pans',
+                                'icon' => 'fas fa-circle',
+                                'count' => '3 Products'
+                            ],
+                            [
+                                'name' => 'Sauce Pans',
+                                'description' => 'Perfect for sauces, gravies and quick cooking',
+                                'icon' => 'fas fa-utensils',
+                                'count' => '3 Products'
+                            ],
+                            [
+                                'name' => 'Tope Collection',
+                                'description' => 'Multi-purpose cooking vessels for every need',
+                                'icon' => 'fas fa-utensils',
+                                'count' => '5 Products'
+                            ],
+                            [
+                                'name' => 'Complete Sets',
+                                'description' => 'Professional cookware sets for modern kitchens',
+                                'icon' => 'fas fa-layer-group',
+                                'count' => 'Various Sets'
                             ],
                         ];
                     @endphp
@@ -369,7 +388,7 @@
                             <h5>{{ $defaultCategory['name'] }}</h5>
                             <p>{{ $defaultCategory['description'] }}</p>
                             <div class="mb-3">
-                                <small class="text-muted">Coming Soon</small>
+                                <small class="text-muted">{{ $defaultCategory['count'] }}</small>
                             </div>
                             <a href="#" class="btn btn-warning">Explore Collection</a>
                         </div>
@@ -385,18 +404,33 @@
             <div class="company-content">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
-                        <h2 class="mb-4 text-white">Welcome to <span style="color: var(--gold);">Exvora Elite</span>
+                        <h2 class="mb-4 text-white">Welcome to <span style="color: var(--gold);">Aloware</span>
                         </h2>
                         <p class="mb-4">
-                            We are a leading manufacturer and supplier of premium quality Stailness Steel products based in India.
-                            Our company specializes in traditional and modern stailness steel including copper items,
-                            German silver products, stainless steel kitchenware, and religious accessories.
+                            At Aloware, we redefine kitchen experiences with cookware that blends innovation, durability and style. 
+                            Our company specializes in premium tri-ply stainless steel cookware including pressure cookers, 
+                            kadhai, frying pans, sauce pans, and tope collections designed for modern homes and professional kitchens alike.
                         </p>
                         <p class="mb-4">
-                            With years of experience in the industry, we have established ourselves as a trusted name for
-                            quality craftsmanship and reliable service. Our products are manufactured using premium quality
-                            raw materials and modern techniques to ensure durability and aesthetic appeal.
+                            Our products ensure effortless cooking, combining safety, efficiency and aesthetic appeal to bring joy to every meal. 
+                            With premium craftsmanship made with precision and high-quality materials, we deliver cookware that lasts for generations.
                         </p>
+                        <div class="brand-values mb-4">
+                            <div class="row">
+                                <div class="col-6 mb-2">
+                                    <small class="text-white"><i class="fas fa-check-circle me-2"></i>Premium Quality</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-white"><i class="fas fa-check-circle me-2"></i>Rust-Free</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-white"><i class="fas fa-check-circle me-2"></i>Tri-Ply Construction</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-white"><i class="fas fa-check-circle me-2"></i>Eco-Friendly</small>
+                                </div>
+                            </div>
+                        </div>
                         <a href="{{ route('about') }}" class="btn btn-warning btn-lg">
                             <i class="fas fa-info-circle me-2"></i>Read More
                         </a>
@@ -404,7 +438,7 @@
                     <div class="col-lg-6">
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="stat-number">{{ $totalProducts ?? 500 }}+</div>
+                                <div class="stat-number">{{ $totalProducts ?? 20 }}+</div>
                                 <div class="stat-label">Products</div>
                             </div>
                             <div class="stat-item">
@@ -412,14 +446,86 @@
                                 <div class="stat-label">Happy Customers</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-number">15+</div>
+                                <div class="stat-number">10+</div>
                                 <div class="stat-label">Years Experience</div>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-number">{{ $totalCategories ?? 50 }}+</div>
+                                <div class="stat-number">{{ $totalCategories ?? 6 }}+</div>
                                 <div class="stat-label">Categories</div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Aloware Section -->
+    <section class="py-5 enhanced-section">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Why Choose <span style="color: #dc3545;">Aloware</span>?</h2>
+                <p class="lead">Discover the perfect blend of durability and elegance with our premium utensils</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-award fa-2x icon-primary"></i>
+                        </div>
+                        <h5>Premium Quality</h5>
+                        <p>Made with precision and high-quality materials for exceptional performance that exceeds expectations</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt fa-2x icon-success"></i>
+                        </div>
+                        <h5>Rust-Free</h5>
+                        <p>Superior stainless steel construction ensures long-lasting, rust-free performance in any environment</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-layer-group fa-2x icon-warning"></i>
+                        </div>
+                        <h5>Tri-Ply Construction</h5>
+                        <p>3-layer construction with aluminum core for faster, even heating and optimal cooking results</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf fa-2x icon-success"></i>
+                        </div>
+                        <h5>Eco-Friendly & Safe</h5>
+                        <p>Non-toxic, food-grade materials for a healthier kitchen and sustainable cooking experience</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock fa-2x icon-info"></i>
+                        </div>
+                        <h5>Long-Lasting Performance</h5>
+                        <p>Engineered for durability and consistent performance over years of intensive kitchen use</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-star fa-2x icon-warning"></i>
+                        </div>
+                        <h5>Stylish & Modern</h5>
+                        <p>Contemporary designs that complement any modern kitchen with timeless elegance and sophistication</p>
                     </div>
                 </div>
             </div>
@@ -433,13 +539,13 @@
                 <div class="col-lg-8">
                     <h3 class="mb-3 text-white">Ready to Place Your Order?</h3>
                     <p class="mb-0">Get in touch with us for custom orders, bulk enquiries, or any questions about our
-                        products.</p>
+                        premium cookware products. Available on Amazon, Flipkart & more!</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    {{-- <a href="{{ route('contact') }}" class="btn btn-warning btn-lg me-3">
-                    <i class="fas fa-phone me-2"></i>Contact Now
-                </a> --}}
-                    <a href="https://wa.me/919004432488" class="btn btn-success btn-lg" target="_blank">
+                    <a href="tel:7428862447" class="btn btn-warning btn-lg me-3">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                    <a href="https://wa.me/917428862447" class="btn btn-success btn-lg" target="_blank">
                         <i class="fab fa-whatsapp me-2"></i>WhatsApp
                     </a>
                 </div>
@@ -462,27 +568,21 @@
                     novalidate>
                     @csrf
                     <div class="modal-body">
-                        <input type="hidden" id="enquiry_product_id" name="product_id" value="{{ $product->id }}">
+                        <input type="hidden" id="enquiry_product_id" name="product_id" value="">
 
                         <!-- Product Information Display -->
                         <div class="alert alert-info mb-4">
                             <div class="row">
                                 <div class="col-md-8">
-                                    <strong>Product: <span
-                                            id="enquiry_product_name">{{ $product->name }}</span></strong><br>
+                                    <strong>Product: <span id="enquiry_product_name">Aloware Cookware</span></strong><br>
                                     <small class="text-muted">
-                                        Price: <span id="enquiry_price">₹
-                                            {{ number_format($product->price ?? 0, 0) }}</span>
-                                        @if ($product->unit)
-                                            / {{ $product->unit }}
-                                        @endif
+                                        Price: <span id="enquiry_price">₹ 0</span>
                                     </small>
                                 </div>
                                 <div class="col-md-4 text-end">
-                                    @if ($product->thumbnail && file_exists(public_path($product->thumbnail)))
-                                        <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->name }}"
-                                            class="img-fluid rounded" style="max-height: 60px;">
-                                    @endif
+                                    <div class="aloware-brand">
+                                        <small class="text-muted">Premium Quality Cookware</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -499,8 +599,7 @@
                             <div class="col-md-6 mb-3">
                                 <label for="enquiry_unit" class="form-label">Unit</label>
                                 <select class="form-select" id="enquiry_unit" name="unit">
-                                    <option value="{{ $product->unit ?? 'Piece' }}">{{ $product->unit ?? 'Piece' }}
-                                    </option>
+                                    <option value="Piece">Piece</option>
                                     <option value="Set">Set</option>
                                     <option value="Dozen">Dozen</option>
                                     <option value="Kg">Kg</option>
@@ -528,7 +627,7 @@
                                 <input type="tel" class="form-control" id="enquiry_mobile" name="phone"
                                     placeholder="Enter phone number with country code" required>
                                 <div class="invalid-feedback">Please enter a valid phone number (5-15 digits)</div>
-                                <div class="form-text">Include country code (e.g., +91 9004432488, +1 234-567-8900)</div>
+                                <div class="form-text">Include country code (e.g., +91 7428862447, +1 234-567-8900)</div>
                             </div>
                         </div>
 
@@ -558,7 +657,7 @@
                                 <i class="fas fa-clipboard-list me-1"></i>Additional Requirements
                             </label>
                             <textarea class="form-control" id="enquiry_requirements" name="message" rows="4"
-                                placeholder="Tell us about your specific requirements, delivery location, timeline, etc.">I am interested in {{ $product->name }}. Please send me detailed quotation with best price.</textarea>
+                                placeholder="Tell us about your specific requirements, delivery location, timeline, etc.">I am interested in Aloware cookware products. Please send me detailed quotation with best price.</textarea>
                         </div>
 
                         <!-- Newsletter Subscription -->
@@ -615,13 +714,13 @@
 
 @push('scripts')
     <script>
-        // Configuration object for better maintainability
+        // Updated configuration object for Aloware products
         const ProductPage = {
             config: {
-                productId: {{ $product->id }},
-                productName: '{{ addslashes($product->name) }}',
-                productPrice: {{ $product->price ?? 0 }},
-                defaultQuantity: {{ $product->quantity > 0 ? min(10, $product->quantity) : 1 }},
+                productId: 1,
+                productName: 'Aloware Cookware',
+                productPrice: 0,
+                defaultQuantity: 1,
                 // Updated phone pattern to allow international formats (5-15 digits)
                 phonePattern: /^[\+]?[0-9]{5,15}$/,
                 emailPattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -647,9 +746,7 @@
                     productIdInput: document.getElementById('enquiry_product_id'),
                     productNameSpan: document.getElementById('enquiry_product_name'),
                     priceSpan: document.getElementById('enquiry_price'),
-                    mainImage: document.querySelector('.main-image'),
-                    alertContainer: document.getElementById('alert-container'),
-                    productInfo: document.querySelector('.product-info')
+                    alertContainer: document.getElementById('alert-container')
                 };
             },
 
@@ -670,36 +767,12 @@
                     this.elements.emailInput.addEventListener('blur', this.validateEmailInput.bind(this));
                 }
 
-                // Thumbnail clicks
-                document.querySelectorAll('.thumbnail-image, .placeholder-thumbnail').forEach(thumb => {
-                    thumb.addEventListener('click', () => this.changeMainImage(thumb));
-                });
-
-                // Main image lightbox
-                if (this.elements.mainImage) {
-                    this.elements.mainImage.addEventListener('click', () => {
-                        this.openImageLightbox(this.elements.mainImage.src);
-                    });
-                }
-
-                // Related products hover effects
-                this.setupRelatedProductsHover();
-
                 // Keyboard shortcuts
                 document.addEventListener('keydown', this.handleKeyboardShortcuts.bind(this));
             },
 
             // Setup initial page state
             setupInitialState() {
-                // Set first thumbnail as active
-                const firstThumbnail = document.querySelector('.thumbnail-image, .placeholder-thumbnail');
-                if (firstThumbnail) {
-                    firstThumbnail.classList.add('active');
-                }
-
-                // Animate product info
-                this.animateProductInfo();
-
                 // Set default quantity
                 if (this.elements.quantityInput) {
                     this.elements.quantityInput.value = this.config.defaultQuantity;
@@ -861,61 +934,6 @@
                 return isValid;
             },
 
-            // Change main product image
-            changeMainImage(thumbnail) {
-                // Remove active class from all thumbnails
-                document.querySelectorAll('.thumbnail-image, .placeholder-thumbnail').forEach(thumb => {
-                    thumb.classList.remove('active');
-                });
-
-                // Add active class to clicked thumbnail
-                thumbnail.classList.add('active');
-
-                if (!this.elements.mainImage) return;
-
-                const newSrc = thumbnail.tagName === 'IMG' ?
-                    thumbnail.src :
-                    (thumbnail.dataset.image || '{{ asset('assets/brand/logo.png') }}');
-
-                // Smooth image transition
-                this.elements.mainImage.style.opacity = '0.5';
-                setTimeout(() => {
-                    this.elements.mainImage.src = newSrc;
-                    this.elements.mainImage.style.opacity = '1';
-                }, 150);
-            },
-
-            // Open image lightbox
-            openImageLightbox(imageSrc) {
-                const lightbox = document.createElement('div');
-                lightbox.className =
-                    'image-lightbox position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center';
-                lightbox.style.cssText = 'background: rgba(0,0,0,0.8); z-index: 9999; cursor: zoom-out;';
-                lightbox.innerHTML =
-                    `<img src="${imageSrc}" alt="Product Image" class="img-fluid" style="max-width: 90%; max-height: 90%; object-fit: contain;">`;
-
-                document.body.appendChild(lightbox);
-                document.body.style.overflow = 'hidden';
-
-                // Close handlers
-                const closeHandler = () => {
-                    if (document.body.contains(lightbox)) {
-                        document.body.removeChild(lightbox);
-                        document.body.style.overflow = 'auto';
-                    }
-                };
-
-                lightbox.addEventListener('click', closeHandler);
-
-                const keyHandler = (e) => {
-                    if (e.key === 'Escape') {
-                        closeHandler();
-                        document.removeEventListener('keydown', keyHandler);
-                    }
-                };
-                document.addEventListener('keydown', keyHandler);
-            },
-
             // Show alert messages
             showAlert(type, message) {
                 if (!this.elements.alertContainer) {
@@ -978,18 +996,21 @@
                             <i class="fas fa-check-circle fa-4x"></i>
                         </div>
                         <h4 class="text-primary mb-3">Thank You!</h4>
-                        <p class="mb-4">Your enquiry has been submitted successfully. Our team will contact you within 2 hours with the best quotation.</p>
+                        <p class="mb-4">Your enquiry has been submitted successfully. Our team will contact you within 2 hours with the best quotation for Aloware products.</p>
                         <div class="row text-center">
                             <div class="col-6">
-                                <a href="tel:+919004432488" class="btn btn-outline-primary">
+                                <a href="tel:+917428862447" class="btn btn-outline-primary">
                                     <i class="fas fa-phone me-2"></i>Call Now
                                 </a>
                             </div>
                             <div class="col-6">
-                                <a href="https://wa.me/919004432488" target="_blank" class="btn btn-success">
+                                <a href="https://wa.me/917428862447" target="_blank" class="btn btn-success">
                                     <i class="fab fa-whatsapp me-2"></i>WhatsApp
                                 </a>
                             </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">Visit us at: B-6/7, Industrial Estate, Gorakhnath Road, Gorakhpur - 273015</small>
                         </div>
                     </div>
                     <div class="modal-footer justify-content-center">
@@ -1028,45 +1049,10 @@
                 if (modal) modal.hide();
             },
 
-            // Animate product info on load
-            animateProductInfo() {
-                if (!this.elements.productInfo) return;
-
-                this.elements.productInfo.style.cssText = `
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.6s ease;
-    `;
-
-                setTimeout(() => {
-                    this.elements.productInfo.style.opacity = '1';
-                    this.elements.productInfo.style.transform = 'translateY(0)';
-                }, 300);
-            },
-
-            // Setup hover effects for related products
-            setupRelatedProductsHover() {
-                document.querySelectorAll('.related-products .product-card').forEach(card => {
-                    card.style.transition = 'transform 0.3s ease';
-
-                    card.addEventListener('mouseenter', function() {
-                        this.style.transform = 'translateY(-10px) scale(1.02)';
-                    });
-
-                    card.addEventListener('mouseleave', function() {
-                        this.style.transform = 'translateY(0) scale(1)';
-                    });
-                });
-            },
-
             // Handle keyboard shortcuts
             handleKeyboardShortcuts(e) {
                 if (e.ctrlKey || e.metaKey) {
                     switch (e.key) {
-                        case 's':
-                            e.preventDefault();
-                            this.shareProduct();
-                            break;
                         case 'e':
                             e.preventDefault();
                             this.showEnquiryModal();
@@ -1084,21 +1070,6 @@
                     });
                 }
                 console.log('Enquiry submitted for:', this.config.productName);
-            },
-
-            // Share product
-            shareProduct() {
-                if (navigator.share) {
-                    navigator.share({
-                        title: this.config.productName,
-                        text: 'Check out this amazing product from Exvora Elite',
-                        url: window.location.href
-                    });
-                } else {
-                    navigator.clipboard.writeText(window.location.href).then(() => {
-                        this.showAlert('success', 'Product link copied to clipboard!');
-                    });
-                }
             }
         };
 
@@ -1130,15 +1101,9 @@
                 return;
             }
 
-            const totalPrice = ProductPage.config.productPrice * quantity;
-            const discount = quantity >= 50 ? 10 : quantity >= 20 ? 5 : 0;
-            const discountedPrice = totalPrice - (totalPrice * discount / 100);
-
-            let message = `Price for ${quantity} ${unit}: ₹${totalPrice.toLocaleString()}`;
-            if (discount > 0) {
-                message += `\nBulk Discount (${discount}%): ₹${discountedPrice.toLocaleString()}`;
-            }
-            message += `\n\nContact us for the best deal!`;
+            let message = `Quantity requested: ${quantity} ${unit || 'Piece'}`;
+            message += `\n\nOur team will provide the best bulk pricing for your requirements.`;
+            message += `\n\nContact us for personalized quotation!`;
 
             ProductPage.showAlert('info', message);
         }
@@ -1146,8 +1111,7 @@
         // Initialize when DOM is ready
         document.addEventListener('DOMContentLoaded', function() {
             ProductPage.init();
-            console.log('Product viewed:', ProductPage.config.productName, '(ID:', ProductPage.config.productId,
-                ')');
+            console.log('Aloware homepage loaded successfully');
         });
     </script>
 @endpush

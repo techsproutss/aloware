@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Exvora Elights - Premium Stailness Steel Products')</title>
+    <title>@yield('title', 'Aloware - Premium Tri-Ply Stainless Steel Cookware')</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -22,137 +22,7 @@
 
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-                <img class="shadow rounded m-1" src="{{ asset('assets/brand/logo.png') }}" alt="Exvora Elights"
-                    width="120">
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                            href="{{ route('home') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"
-                            href="{{ route('about') }}">About Us</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs('products*') ? 'active' : '' }}"
-                            href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown">
-                            Products
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('products.index') }}">
-                                    <i class="fas fa-th-large me-2"></i>All Products
-                                </a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-
-                            @php
-                                $navCategories = \App\Models\ProductCategory::where('status', true)
-                                    ->withCount('products')
-                                    ->having('products_count', '>', 0)
-                                    ->orderBy('name')
-                                    ->take(8)
-                                    ->get();
-                            @endphp
-
-                            @forelse($navCategories as $category)
-                                <li><a class="dropdown-item" href="{{ route('products.category', $category->id) }}">
-                                        <i class="fas fa-tag me-2 text-muted"></i>{{ $category->name }}
-                                        <small class="text-muted ms-2">({{ $category->products_count }})</small>
-                                    </a></li>
-                            @empty
-                                <li><a class="dropdown-item" href="{{ route('products.index') }}?category=pooja-thali">
-                                        <i class="fas fa-om me-2 text-muted"></i>Pooja Thali Sets
-                                    </a></li>
-                                <li><a class="dropdown-item"
-                                        href="{{ route('products.index') }}?category=incense-burners">
-                                        <i class="fas fa-fire me-2 text-muted"></i>Incense Burners
-                                    </a></li>
-                                <li><a class="dropdown-item"
-                                        href="{{ route('products.index') }}?category=copper-items">
-                                        <i class="fas fa-coins me-2 text-muted"></i>Copper Items
-                                    </a></li>
-                                <li><a class="dropdown-item" href="{{ route('products.index') }}?category=steel-items">
-                                        <i class="fas fa-utensils me-2 text-muted"></i>Steel Items
-                                    </a></li>
-                            @endforelse
-
-                            @if ($navCategories->count() >= 8)
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li><a class="dropdown-item text-primary" href="{{ route('products.index') }}">
-                                        <i class="fas fa-arrow-right me-2"></i>View All Categories
-                                    </a></li>
-                            @endif
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
-                            href="{{ route('contact') }}">Contact Us</a>
-                    </li>
-                </ul>
-
-                <div class="contact-buttons">
-                    <a href="mailto:info.exvoraelite@gmail.com" class="btn btn-contact btn-email">
-                        <i class="fas fa-envelope me-1"></i> Email
-                    </a>
-                    <a href="sms:+919004432488" class="btn btn-contact btn-sms">
-                        <i class="fas fa-sms me-1"></i> SMS
-                    </a>
-
-                    {{-- @auth
-                        <div class="dropdown">
-                            <button class="btn btn-contact btn-admin dropdown-toggle" type="button" id="adminDropdown"
-                                data-bs-toggle="dropdown">
-                                <i class="fas fa-user-circle me-1"></i> {{ Auth::user()->name }}
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">
-                                        <i class="fas fa-tachometer-alt me-2"></i> Dashboard
-                                    </a></li>
-                                <li><a class="dropdown-item" href="{{ route('admin.products.index') }}">
-                                        <i class="fas fa-box me-2"></i> Products
-                                    </a></li>
-                                <li><a class="dropdown-item" href="{{ route('admin.prospects.index') }}">
-                                        <i class="fas fa-users me-2"></i> Prospects
-                                    </a></li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li>
-                                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                                        @csrf
-                                        <button type="submit" class="dropdown-item text-danger">
-                                            <i class="fas fa-sign-out-alt me-2"></i> Logout
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-contact btn-login">
-                            <i class="fas fa-key me-1"></i> Login
-                        </a>
-                    @endauth --}}
-
-                    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#searchModal">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+    @include('website.components.navbar')
 
     <!-- Main Content -->
     <main>
@@ -163,7 +33,7 @@
     @include('website.components.footer')
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/919004432488" class="whatsapp-float" target="_blank" title="WhatsApp Us">
+    <a href="https://wa.me/917428862447" class="whatsapp-float" target="_blank" title="WhatsApp Us">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -172,14 +42,14 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Search Products</h5>
+                    <h5 class="modal-title">Search Aloware Products</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ route('products.search') }}" method="GET">
                         <div class="mb-3">
                             <input type="text" class="form-control form-control-lg search-input" name="q"
-                                placeholder="Search for products, categories, materials..." autocomplete="off"
+                                placeholder="Search for cookware, pressure cookers, kadhai, fry pans..." autocomplete="off"
                                 required>
                         </div>
                         <div class="row mb-3">
@@ -199,27 +69,29 @@
                                         <option value="{{ $category->id }}">{{ $category->name }}
                                             ({{ $category->products_count }})</option>
                                     @empty
-                                        <option value="pooja-thali">Pooja Thali Sets</option>
-                                        <option value="incense-burners">Incense Burners</option>
-                                        <option value="copper-items">Copper Items</option>
-                                        <option value="steel-items">Steel Items</option>
+                                        <option value="classic-cookers">Classic Cookers</option>
+                                        <option value="contura-cookers">Contura Cookers</option>
+                                        <option value="kadhai-collection">Kadhai Collection</option>
+                                        <option value="fry-pans">Fry Pans</option>
+                                        <option value="sauce-pans">Sauce Pans</option>
+                                        <option value="tope-collection">Tope Collection</option>
                                     @endforelse
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small">Material</label>
+                                <label class="form-label small">Construction Type</label>
                                 <select class="form-select" name="material">
-                                    <option value="">All Materials</option>
-                                    <option value="brass">Brass</option>
-                                    <option value="copper">Copper</option>
+                                    <option value="">All Types</option>
+                                    <option value="tri-ply">Tri-Ply Stainless Steel</option>
+                                    <option value="pressure-cooker">Pressure Cooker</option>
+                                    <option value="aluminum-core">Aluminum Core</option>
                                     <option value="stainless-steel">Stainless Steel</option>
-                                    <option value="german-silver">German Silver</option>
-                                    <option value="iron">Iron</option>
+                                    <option value="induction-compatible">Induction Compatible</option>
                                 </select>
                             </div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-lg w-100">
-                            <i class="fas fa-search me-2"></i>Search Products
+                            <i class="fas fa-search me-2"></i>Search Cookware
                         </button>
                     </form>
 
@@ -228,20 +100,45 @@
                         <h6 class="text-muted mb-3">Popular Searches</h6>
                         <div class="d-flex flex-wrap gap-2">
                             @if ($searchCategories->count() > 0)
-                                @foreach ($searchCategories->take(5) as $category)
+                                @foreach ($searchCategories->take(6) as $category)
                                     <a href="{{ route('products.search') }}?category={{ $category->id }}"
                                         class="btn btn-outline-secondary btn-sm">
                                         {{ $category->name }}
                                     </a>
                                 @endforeach
                             @else
-                                <a href="{{ route('products.search') }}?q=pooja"
-                                    class="btn btn-outline-secondary btn-sm">Pooja Items</a>
-                                <a href="{{ route('products.search') }}?q=copper"
-                                    class="btn btn-outline-secondary btn-sm">Copper Items</a>
-                                <a href="{{ route('products.search') }}?q=steel"
-                                    class="btn btn-outline-secondary btn-sm">Steel Items</a>
+                                <a href="{{ route('products.search') }}?q=pressure cooker"
+                                    class="btn btn-outline-secondary btn-sm">Pressure Cookers</a>
+                                <a href="{{ route('products.search') }}?q=kadhai"
+                                    class="btn btn-outline-secondary btn-sm">Kadhai</a>
+                                <a href="{{ route('products.search') }}?q=fry pan"
+                                    class="btn btn-outline-secondary btn-sm">Fry Pans</a>
+                                <a href="{{ route('products.search') }}?q=tri-ply"
+                                    class="btn btn-outline-secondary btn-sm">Tri-Ply</a>
+                                <a href="{{ route('products.search') }}?q=tope"
+                                    class="btn btn-outline-secondary btn-sm">Tope</a>
+                                <a href="{{ route('products.search') }}?q=sauce pan"
+                                    class="btn btn-outline-secondary btn-sm">Sauce Pans</a>
                             @endif
+                        </div>
+                    </div>
+
+                    <!-- Quick Filter Tags -->
+                    <div class="mt-3">
+                        <h6 class="text-muted mb-3">Quick Filters</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ route('products.search') }}?material=tri-ply"
+                                class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-layer-group me-1"></i>Tri-Ply
+                            </a>
+                            <a href="{{ route('products.search') }}?material=induction-compatible"
+                                class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-fire me-1"></i>Induction Compatible
+                            </a>
+                            <a href="{{ route('products.search') }}?q=dishwasher safe"
+                                class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-tint me-1"></i>Dishwasher Safe
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -284,7 +181,31 @@
                     submitBtn.disabled = true;
                 });
             }
+
+            // Add search suggestions functionality
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase();
+                    if (query.length > 2) {
+                        // Add real-time search suggestions here if needed
+                        console.log('Searching for:', query);
+                    }
+                });
+            }
         });
+
+        // Enhanced search tracking
+        function trackSearch(query, category = '', material = '') {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'search', {
+                    'search_term': query,
+                    'category': category,
+                    'material': material
+                });
+            }
+            console.log('Search tracked:', { query, category, material });
+        }
     </script>
 
     @stack('scripts')

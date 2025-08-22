@@ -11,203 +11,197 @@ class ProductSubCategorySeeder extends Seeder
     public function run()
     {
         // Get category IDs
-        $poojaThali = ProductCategory::where('name', 'Pooja Thali Sets')->first()->id;
-        $incenseBurners = ProductCategory::where('name', 'Incense Burners')->first()->id;
-        $copperItems = ProductCategory::where('name', 'Copper Items')->first()->id;
-        $steelItems = ProductCategory::where('name', 'Steel Items')->first()->id;
-        $brassDecoratives = ProductCategory::where('name', 'Brass Decoratives')->first()->id;
-        $germanSilver = ProductCategory::where('name', 'German Silver')->first()->id;
-        $ironItems = ProductCategory::where('name', 'Iron & Cast Iron')->first()->id;
-        $giftSets = ProductCategory::where('name', 'Gift Sets')->first()->id;
-        $storageSolutions = ProductCategory::where('name', 'Storage Solutions')->first()->id;
-        $traditionalUtensils = ProductCategory::where('name', 'Traditional Utensils')->first()->id;
+        $pressureCookers = ProductCategory::where('name', 'Pressure Cookers')->first()->id;
+        $kadhai = ProductCategory::where('name', 'Kadhai')->first()->id;
+        $fryPans = ProductCategory::where('name', 'Fry Pans')->first()->id;
+        $saucePans = ProductCategory::where('name', 'Sauce Pans')->first()->id;
+        $tope = ProductCategory::where('name', 'Tope')->first()->id;
+        $cookwareSets = ProductCategory::where('name', 'Cookware Sets')->first()->id;
+        $triPlyCookware = ProductCategory::where('name', 'Tri-Ply Cookware')->first()->id;
+        $inductionCompatible = ProductCategory::where('name', 'Induction Compatible')->first()->id;
 
         $subcategories = [
-            // Pooja Thali Sets
+            // Pressure Cookers
             [
-                'product_category_id' => $poojaThali,
-                'name' => 'Brass Pooja Thali',
-                'description' => 'Traditional brass pooja thalis with complete accessories',
+                'product_category_id' => $pressureCookers,
+                'name' => 'Classic Cooker',
+                'description' => 'Traditional pressure cookers with whistle system',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $poojaThali,
-                'name' => 'Silver Plated Thali',
-                'description' => 'Premium silver plated pooja thali sets',
+                'product_category_id' => $pressureCookers,
+                'name' => 'Contura Cooker',
+                'description' => 'Modern pressure cookers with advanced safety features',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $poojaThali,
-                'name' => 'Copper Pooja Set',
-                'description' => 'Pure copper pooja thali with health benefits',
+                'product_category_id' => $pressureCookers,
+                'name' => '3 Liter Cookers',
+                'description' => 'Compact 3-liter pressure cookers for small families',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $poojaThali,
-                'name' => 'Designer Thali Sets',
-                'description' => 'Modern designer pooja thali sets with contemporary designs',
-                'status' => 'active',
-            ],
-
-            // Incense Burners
-            [
-                'product_category_id' => $incenseBurners,
-                'name' => 'Dhoop Stands',
-                'description' => 'Traditional dhoop stands for cone incense',
-                'status' => 'active',
-            ],
-            [
-                'product_category_id' => $incenseBurners,
-                'name' => 'Agarbatti Holders',
-                'description' => 'Decorative holders for stick incense',
-                'status' => 'active',
-            ],
-            [
-                'product_category_id' => $incenseBurners,
-                'name' => 'Resin Burners',
-                'description' => 'Special burners for resin and powder incense',
+                'product_category_id' => $pressureCookers,
+                'name' => '5 Liter Cookers',
+                'description' => 'Standard 5-liter pressure cookers for medium families',
                 'status' => 'active',
             ],
 
-            // Copper Items
+            // Kadhai
             [
-                'product_category_id' => $copperItems,
-                'name' => 'Copper Water Bottles',
-                'description' => 'Pure copper water bottles for health benefits',
+                'product_category_id' => $kadhai,
+                'name' => 'Tester Size',
+                'description' => 'Small kadhai for single portions - 22cm diameter',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $copperItems,
-                'name' => 'Copper Cookware',
-                'description' => 'Traditional copper cooking pots and pans',
+                'product_category_id' => $kadhai,
+                'name' => 'Snack Size',
+                'description' => 'Medium kadhai for snacks and small meals - 24cm diameter',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $copperItems,
-                'name' => 'Copper Jugs & Glasses',
-                'description' => 'Copper drinking vessels and serving jugs',
+                'product_category_id' => $kadhai,
+                'name' => 'Meal Size',
+                'description' => 'Large kadhai for family meals - 26cm diameter',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $copperItems,
-                'name' => 'Copper Decoratives',
-                'description' => 'Decorative copper items for home and office',
-                'status' => 'active',
-            ],
-
-            // Steel Items
-            [
-                'product_category_id' => $steelItems,
-                'name' => 'Stainless Steel Cookware',
-                'description' => 'High-quality stainless steel pots and pans',
+                'product_category_id' => $kadhai,
+                'name' => 'Feast Size',
+                'description' => 'Extra large kadhai for feasts - 28cm diameter',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $steelItems,
-                'name' => 'Steel Dinner Sets',
-                'description' => 'Complete stainless steel dinner and serving sets',
-                'status' => 'active',
-            ],
-            [
-                'product_category_id' => $steelItems,
-                'name' => 'Steel Storage',
-                'description' => 'Stainless steel storage containers and boxes',
+                'product_category_id' => $kadhai,
+                'name' => 'Banquet Size',
+                'description' => 'Professional size kadhai for banquets - 30cm diameter',
                 'status' => 'active',
             ],
 
-            // Brass Decoratives
+            // Fry Pans
             [
-                'product_category_id' => $brassDecoratives,
-                'name' => 'Brass Sculptures',
-                'description' => 'Handcrafted brass sculptures and figurines',
+                'product_category_id' => $fryPans,
+                'name' => 'Solo Fry Pan',
+                'description' => '20cm fry pan for individual cooking',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $brassDecoratives,
-                'name' => 'Brass Lamps',
-                'description' => 'Traditional and modern brass lighting solutions',
+                'product_category_id' => $fryPans,
+                'name' => 'Prime Fry Pan',
+                'description' => '22cm fry pan for small family cooking',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $brassDecoratives,
-                'name' => 'Brass Vases',
-                'description' => 'Decorative brass vases in various sizes and designs',
-                'status' => 'active',
-            ],
-
-            // German Silver
-            [
-                'product_category_id' => $germanSilver,
-                'name' => 'German Silver Jewelry',
-                'description' => 'Premium German silver jewelry and accessories',
-                'status' => 'active',
-            ],
-            [
-                'product_category_id' => $germanSilver,
-                'name' => 'German Silver Utensils',
-                'description' => 'High-quality German silver dining utensils',
+                'product_category_id' => $fryPans,
+                'name' => 'Grand Fry Pan',
+                'description' => '24cm fry pan for family cooking',
                 'status' => 'active',
             ],
 
-            // Iron & Cast Iron
+            // Sauce Pans
             [
-                'product_category_id' => $ironItems,
-                'name' => 'Cast Iron Cookware',
-                'description' => 'Heavy-duty cast iron pots and pans',
+                'product_category_id' => $saucePans,
+                'name' => 'Solo Sauce Pan',
+                'description' => '16cm sauce pan for small quantities',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $ironItems,
-                'name' => 'Iron Kadai',
-                'description' => 'Traditional iron kadais for authentic cooking',
-                'status' => 'active',
-            ],
-
-            // Gift Sets
-            [
-                'product_category_id' => $giftSets,
-                'name' => 'Wedding Gift Sets',
-                'description' => 'Special gift sets curated for weddings',
+                'product_category_id' => $saucePans,
+                'name' => 'Prime Sauce Pan',
+                'description' => '18cm sauce pan for medium quantities',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $giftSets,
-                'name' => 'Corporate Gifts',
-                'description' => 'Professional gift sets for corporate occasions',
-                'status' => 'active',
-            ],
-            [
-                'product_category_id' => $giftSets,
-                'name' => 'Festival Gift Sets',
-                'description' => 'Festive gift collections for special occasions',
+                'product_category_id' => $saucePans,
+                'name' => 'Grand Sauce Pan',
+                'description' => '20cm sauce pan for large quantities',
                 'status' => 'active',
             ],
 
-            // Storage Solutions
+            // Tope
             [
-                'product_category_id' => $storageSolutions,
-                'name' => 'Spice Boxes',
-                'description' => 'Traditional and modern spice storage solutions',
+                'product_category_id' => $tope,
+                'name' => 'Tester Tope',
+                'description' => '18cm tope for small portions',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $storageSolutions,
-                'name' => 'Food Containers',
-                'description' => 'Airtight food storage containers in various metals',
+                'product_category_id' => $tope,
+                'name' => 'Snack Tope',
+                'description' => '20cm tope for snacks and light meals',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $tope,
+                'name' => 'Meal Tope',
+                'description' => '22cm tope for family meals',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $tope,
+                'name' => 'Feast Tope',
+                'description' => '24cm tope for large gatherings',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $tope,
+                'name' => 'Banquet Tope',
+                'description' => '26cm tope for banquet-style cooking',
                 'status' => 'active',
             ],
 
-            // Traditional Utensils
+            // Cookware Sets
             [
-                'product_category_id' => $traditionalUtensils,
-                'name' => 'Traditional Tawa',
-                'description' => 'Authentic metal tawas for traditional cooking',
+                'product_category_id' => $cookwareSets,
+                'name' => 'Starter Set',
+                'description' => 'Basic cookware set for new kitchens',
                 'status' => 'active',
             ],
             [
-                'product_category_id' => $traditionalUtensils,
-                'name' => 'Traditional Serving',
-                'description' => 'Traditional serving bowls and platters',
+                'product_category_id' => $cookwareSets,
+                'name' => 'Family Set',
+                'description' => 'Complete cookware set for family kitchens',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $cookwareSets,
+                'name' => 'Professional Set',
+                'description' => 'Premium cookware set for professional use',
+                'status' => 'active',
+            ],
+
+            // Tri-Ply Cookware
+            [
+                'product_category_id' => $triPlyCookware,
+                'name' => 'Tri-Ply Sauce Pans',
+                'description' => 'Tri-ply sauce pans with aluminum core',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $triPlyCookware,
+                'name' => 'Tri-Ply Fry Pans',
+                'description' => 'Tri-ply fry pans for even heat distribution',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $triPlyCookware,
+                'name' => 'Tri-Ply Kadhai',
+                'description' => 'Tri-ply kadhai with superior heat retention',
+                'status' => 'active',
+            ],
+
+            // Induction Compatible
+            [
+                'product_category_id' => $inductionCompatible,
+                'name' => 'Induction Pressure Cookers',
+                'description' => 'Pressure cookers with magnetic base for induction',
+                'status' => 'active',
+            ],
+            [
+                'product_category_id' => $inductionCompatible,
+                'name' => 'Induction Cookware Sets',
+                'description' => 'Complete cookware sets for induction cooktops',
                 'status' => 'active',
             ],
         ];

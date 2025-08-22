@@ -12,341 +12,455 @@ class ProductSeeder extends Seeder
     public function run()
     {
         // Get categories and subcategories
-        $poojaThali = ProductCategory::where('name', 'Pooja Thali Sets')->first();
-        $brassPoojaThali = ProductSubCategory::where('name', 'Brass Pooja Thali')->first();
-        $silverPlatedThali = ProductSubCategory::where('name', 'Silver Plated Thali')->first();
-        $copperPoojaSet = ProductSubCategory::where('name', 'Copper Pooja Set')->first();
+        $pressureCookers = ProductCategory::where('name', 'Pressure Cookers')->first();
+        $classicCooker = ProductSubCategory::where('name', 'Classic Cooker')->first();
+        $conturaCooker = ProductSubCategory::where('name', 'Contura Cooker')->first();
 
-        $copperItems = ProductCategory::where('name', 'Copper Items')->first();
-        $copperBottles = ProductSubCategory::where('name', 'Copper Water Bottles')->first();
-        $copperCookware = ProductSubCategory::where('name', 'Copper Cookware')->first();
-        $copperJugs = ProductSubCategory::where('name', 'Copper Jugs & Glasses')->first();
+        $kadhai = ProductCategory::where('name', 'Kadhai')->first();
+        $testerKadhai = ProductSubCategory::where('name', 'Tester Size')->first();
+        $snackKadhai = ProductSubCategory::where('name', 'Snack Size')->first();
+        $mealKadhai = ProductSubCategory::where('name', 'Meal Size')->first();
+        $feastKadhai = ProductSubCategory::where('name', 'Feast Size')->first();
+        $banquetKadhai = ProductSubCategory::where('name', 'Banquet Size')->first();
 
-        $steelItems = ProductCategory::where('name', 'Steel Items')->first();
-        $steelCookware = ProductSubCategory::where('name', 'Stainless Steel Cookware')->first();
-        $steelDinnerSets = ProductSubCategory::where('name', 'Steel Dinner Sets')->first();
+        $fryPans = ProductCategory::where('name', 'Fry Pans')->first();
+        $soloFryPan = ProductSubCategory::where('name', 'Solo Fry Pan')->first();
+        $primeFryPan = ProductSubCategory::where('name', 'Prime Fry Pan')->first();
+        $grandFryPan = ProductSubCategory::where('name', 'Grand Fry Pan')->first();
 
-        $incenseBurners = ProductCategory::where('name', 'Incense Burners')->first();
-        $dhoopStands = ProductSubCategory::where('name', 'Dhoop Stands')->first();
-        $agarbattiHolders = ProductSubCategory::where('name', 'Agarbatti Holders')->first();
+        $saucePans = ProductCategory::where('name', 'Sauce Pans')->first();
+        $soloSaucePan = ProductSubCategory::where('name', 'Solo Sauce Pan')->first();
+        $primeSaucePan = ProductSubCategory::where('name', 'Prime Sauce Pan')->first();
+        $grandSaucePan = ProductSubCategory::where('name', 'Grand Sauce Pan')->first();
 
-        $brassDecoratives = ProductCategory::where('name', 'Brass Decoratives')->first();
-        $brassSculptures = ProductSubCategory::where('name', 'Brass Sculptures')->first();
-        $brassLamps = ProductSubCategory::where('name', 'Brass Lamps')->first();
+        $tope = ProductCategory::where('name', 'Tope')->first();
+        $testerTope = ProductSubCategory::where('name', 'Tester Tope')->first();
+        $snackTope = ProductSubCategory::where('name', 'Snack Tope')->first();
+        $mealTope = ProductSubCategory::where('name', 'Meal Tope')->first();
+        $feastTope = ProductSubCategory::where('name', 'Feast Tope')->first();
+        $banquetTope = ProductSubCategory::where('name', 'Banquet Tope')->first();
 
-        $ironItems = ProductCategory::where('name', 'Iron & Cast Iron')->first();
-        $castIronCookware = ProductSubCategory::where('name', 'Cast Iron Cookware')->first();
-        $ironKadai = ProductSubCategory::where('name', 'Iron Kadai')->first();
+        $cookwareSets = ProductCategory::where('name', 'Cookware Sets')->first();
+        $starterSet = ProductSubCategory::where('name', 'Starter Set')->first();
+        $familySet = ProductSubCategory::where('name', 'Family Set')->first();
+
+        $triPlyCookware = ProductCategory::where('name', 'Tri-Ply Cookware')->first();
+        $triPlySaucePans = ProductSubCategory::where('name', 'Tri-Ply Sauce Pans')->first();
 
         $products = [
-            // Pooja Thali Sets
+            // Pressure Cookers
             [
-                'product_category_id' => $poojaThali->id,
-                'product_sub_category_id' => $brassPoojaThali->id,
-                'name' => 'Premium Brass Pooja Thali Set - 7 Pieces',
-                'product_id' => 'PT-BR-001',
-                'model' => 'EE-PT-7PC',
-                'short_description' => 'Complete brass pooja thali set with 7 essential items for daily worship',
+                'product_category_id' => $pressureCookers->id,
+                'product_sub_category_id' => $classicCooker->id,
+                'name' => 'Aloware Classic Pressure Cooker - Prime 3L',
+                'product_id' => 'AL-CC-001',
+                'model' => 'AL-CC-PRIME-3L',
+                'short_description' => 'Classic pressure cooker with whistle system for 2-3 servings',
                 'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/brass-pooja-thali-7pc.jpg',
-                'quantity' => 50,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/brass-pooja-thali-7pc-1.jpg',
-                    'uploads/products/images/brass-pooja-thali-7pc-2.jpg',
-                    'uploads/products/images/brass-pooja-thali-7pc-3.jpg'
-                ],
-                'product_video' => 'https://youtube.com/watch?v=example1',
-                'long_description' => 'This premium brass pooja thali set includes 7 essential items: brass thali, diya, incense holder, kumkum box, small bowl, spoon, and bell. Made from high-quality brass with traditional handcrafted designs. Perfect for daily worship and special occasions.',
-                'price' => 1299.00,
-                'discount' => 10.00,
-                'tags' => ['brass', 'pooja', 'traditional', 'handcrafted', 'religious'],
-                'views' => rand(100, 1000),
-            ],
-            [
-                'product_category_id' => $poojaThali->id,
-                'product_sub_category_id' => $silverPlatedThali->id,
-                'name' => 'Silver Plated Pooja Thali - Deluxe Edition',
-                'product_id' => 'PT-SP-002',
-                'model' => 'EE-SPT-DLX',
-                'short_description' => 'Elegant silver plated pooja thali with intricate designs and premium finish',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/silver-plated-thali.jpg',
-                'quantity' => 25,
-                'unit' => 'Piece',
-                'product_images' => [
-                    'uploads/products/images/silver-plated-thali-1.jpg',
-                    'uploads/products/images/silver-plated-thali-2.jpg'
-                ],
-                'long_description' => 'Exquisite silver plated pooja thali featuring traditional Indian motifs and patterns. The deluxe edition comes with premium silver plating that maintains its shine for years. Ideal for special pujas and gifting.',
-                'price' => 2499.00,
-                'discount' => 15.00,
-                'tags' => ['silver', 'plated', 'deluxe', 'traditional', 'gift'],
-                'views' => rand(100, 1000),
-            ],
-            [
-                'product_category_id' => $poojaThali->id,
-                'product_sub_category_id' => $copperPoojaSet->id,
-                'name' => 'Pure Copper Pooja Thali Set with Health Benefits',
-                'product_id' => 'PT-CP-003',
-                'model' => 'EE-CPT-HB',
-                'short_description' => 'Pure copper pooja set offering both spiritual and health benefits',
-                'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/copper-pooja-set.jpg',
-                'quantity' => 30,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/copper-pooja-set-1.jpg',
-                    'uploads/products/images/copper-pooja-set-2.jpg',
-                    'uploads/products/images/copper-pooja-set-3.jpg'
-                ],
-                'long_description' => 'Made from 99.9% pure copper, this pooja set not only serves spiritual purposes but also provides health benefits. Copper has antimicrobial properties and is believed to balance the three doshas in Ayurveda.',
-                'price' => 1899.00,
-                'discount' => 12.00,
-                'tags' => ['copper', 'pure', 'health', 'ayurveda', 'antimicrobial'],
-                'views' => rand(100, 1000),
-            ],
-
-            // Copper Items
-            [
-                'product_category_id' => $copperItems->id,
-                'product_sub_category_id' => $copperBottles->id,
-                'name' => 'Copper Water Bottle - 1 Liter Capacity',
-                'product_id' => 'CW-BOT-004',
-                'model' => 'EE-CWB-1L',
-                'short_description' => 'Pure copper water bottle for health-conscious individuals',
-                'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/copper-water-bottle-1l.jpg',
+                'thumbnail' => 'uploads/products/thumbnails/classic-cooker-3l.jpg',
                 'quantity' => 100,
                 'unit' => 'Piece',
                 'product_images' => [
-                    'uploads/products/images/copper-water-bottle-1l-1.jpg',
-                    'uploads/products/images/copper-water-bottle-1l-2.jpg'
+                    'uploads/products/images/classic-cooker-3l-1.jpg',
+                    'uploads/products/images/classic-cooker-3l-2.jpg',
+                    'uploads/products/images/classic-cooker-3l-3.jpg'
                 ],
-                'long_description' => 'This 1-liter copper water bottle is crafted from pure copper and helps maintain optimal health. Regular use of copper vessels can boost immunity, aid digestion, and provide essential minerals to the body.',
-                'price' => 799.00,
-                'discount' => 8.00,
-                'tags' => ['copper', 'water bottle', 'health', '1 liter', 'immunity'],
+                'long_description' => 'The Aloware Classic Pressure Cooker Prime 3L is perfect for small families. Features premium stainless steel construction, tri-ply bottom for even heat distribution, and traditional whistle system for safe cooking. Suitable for all cooktops including induction.',
+                'price' => 2499.00,
+                'discount' => 10.00,
+                'tags' => ['pressure cooker', 'classic', '3 liter', 'stainless steel', 'induction compatible'],
                 'views' => rand(100, 1000),
             ],
             [
-                'product_category_id' => $copperItems->id,
-                'product_sub_category_id' => $copperCookware->id,
-                'name' => 'Traditional Copper Kadai - Medium Size',
-                'product_id' => 'CC-KAD-005',
-                'model' => 'EE-CK-MED',
-                'short_description' => 'Authentic copper kadai for traditional cooking methods',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/copper-kadai-medium.jpg',
-                'quantity' => 40,
-                'unit' => 'Piece',
-                'product_images' => [
-                    'uploads/products/images/copper-kadai-medium-1.jpg',
-                    'uploads/products/images/copper-kadai-medium-2.jpg'
-                ],
-                'long_description' => 'Traditional medium-sized copper kadai perfect for preparing authentic Indian dishes. Copper conducts heat evenly and enhances the flavor of food while providing health benefits.',
-                'price' => 1599.00,
-                'discount' => 5.00,
-                'tags' => ['copper', 'kadai', 'traditional', 'cooking', 'medium'],
-                'views' => rand(100, 1000),
-            ],
-            [
-                'product_category_id' => $copperItems->id,
-                'product_sub_category_id' => $copperJugs->id,
-                'name' => 'Copper Jug and Glass Set - Hammered Design',
-                'product_id' => 'CJ-SET-006',
-                'model' => 'EE-CJG-HAM',
-                'short_description' => 'Elegant hammered copper jug with matching glasses',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/copper-jug-glass-set.jpg',
-                'quantity' => 35,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/copper-jug-glass-set-1.jpg',
-                    'uploads/products/images/copper-jug-glass-set-2.jpg',
-                    'uploads/products/images/copper-jug-glass-set-3.jpg'
-                ],
-                'long_description' => 'Beautiful hammered design copper jug with 4 matching glasses. The set includes a 1.5-liter jug and 4 glasses of 200ml each. Perfect for serving water with health benefits and elegant presentation.',
-                'price' => 2299.00,
-                'discount' => 18.00,
-                'tags' => ['copper', 'jug', 'glasses', 'hammered', 'set'],
-                'views' => rand(100, 1000),
-            ],
-
-            // Steel Items
-            [
-                'product_category_id' => $steelItems->id,
-                'product_sub_category_id' => $steelCookware->id,
-                'name' => 'Stainless Steel Cookware Set - 5 Pieces',
-                'product_id' => 'SS-CW-007',
-                'model' => 'EE-SSCW-5PC',
-                'short_description' => 'Premium grade stainless steel cookware set for modern kitchens',
+                'product_category_id' => $pressureCookers->id,
+                'product_sub_category_id' => $classicCooker->id,
+                'name' => 'Aloware Classic Pressure Cooker - Grand 5L',
+                'product_id' => 'AL-CC-002',
+                'model' => 'AL-CC-GRAND-5L',
+                'short_description' => 'Classic pressure cooker with whistle system for 3-4 servings',
                 'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/ss-cookware-5pc.jpg',
-                'quantity' => 60,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/ss-cookware-5pc-1.jpg',
-                    'uploads/products/images/ss-cookware-5pc-2.jpg',
-                    'uploads/products/images/ss-cookware-5pc-3.jpg'
-                ],
-                'long_description' => '5-piece stainless steel cookware set including sauce pans, frying pan, and stock pot. Made from food-grade 18/10 stainless steel with tri-ply bottom for even heat distribution. Suitable for all cooktops including induction.',
-                'price' => 3499.00,
-                'discount' => 20.00,
-                'tags' => ['stainless steel', 'cookware', '5 pieces', 'induction', 'tri-ply'],
-                'views' => rand(100, 1000),
-            ],
-            [
-                'product_category_id' => $steelItems->id,
-                'product_sub_category_id' => $steelDinnerSets->id,
-                'name' => 'Steel Dinner Set for 6 Persons',
-                'product_id' => 'SS-DS-008',
-                'model' => 'EE-SSDS-6P',
-                'short_description' => 'Complete stainless steel dinner set for family of 6',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/ss-dinner-set-6p.jpg',
-                'quantity' => 45,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/ss-dinner-set-6p-1.jpg',
-                    'uploads/products/images/ss-dinner-set-6p-2.jpg'
-                ],
-                'long_description' => 'Complete 24-piece stainless steel dinner set for 6 persons. Includes plates, bowls, glasses, spoons, and serving dishes. Mirror finish with elegant design suitable for daily use and special occasions.',
-                'price' => 2799.00,
-                'discount' => 15.00,
-                'tags' => ['stainless steel', 'dinner set', '6 persons', '24 pieces', 'mirror finish'],
-                'views' => rand(100, 1000),
-            ],
-
-            // Incense Burners
-            [
-                'product_category_id' => $incenseBurners->id,
-                'product_sub_category_id' => $dhoopStands->id,
-                'name' => 'Brass Dhoop Stand - Traditional Design',
-                'product_id' => 'IB-DS-009',
-                'model' => 'EE-BDS-TRD',
-                'short_description' => 'Handcrafted brass dhoop stand with traditional Indian motifs',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/brass-dhoop-stand.jpg',
+                'thumbnail' => 'uploads/products/thumbnails/classic-cooker-5l.jpg',
                 'quantity' => 80,
                 'unit' => 'Piece',
                 'product_images' => [
-                    'uploads/products/images/brass-dhoop-stand-1.jpg',
-                    'uploads/products/images/brass-dhoop-stand-2.jpg'
+                    'uploads/products/images/classic-cooker-5l-1.jpg',
+                    'uploads/products/images/classic-cooker-5l-2.jpg'
                 ],
-                'long_description' => 'Beautiful brass dhoop stand with intricate traditional designs. Perfect for burning dhoop cones and creating a spiritual atmosphere. The stand catches ash and ensures safe burning.',
-                'price' => 399.00,
-                'discount' => 0.00,
-                'tags' => ['brass', 'dhoop stand', 'traditional', 'handcrafted', 'incense'],
-                'views' => rand(100, 1000),
-            ],
-            [
-                'product_category_id' => $incenseBurners->id,
-                'product_sub_category_id' => $agarbattiHolders->id,
-                'name' => 'Decorative Agarbatti Holder Set - 3 Pieces',
-                'product_id' => 'IB-AH-010',
-                'model' => 'EE-DAH-3PC',
-                'short_description' => 'Set of 3 decorative holders for agarbatti with different designs',
-                'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/agarbatti-holder-set.jpg',
-                'quantity' => 70,
-                'unit' => 'Set',
-                'product_images' => [
-                    'uploads/products/images/agarbatti-holder-set-1.jpg',
-                    'uploads/products/images/agarbatti-holder-set-2.jpg'
-                ],
-                'long_description' => 'Set of 3 decorative agarbatti holders in different designs - lotus, peacock, and geometric patterns. Made from brass with antique finish. Each holder accommodates multiple incense sticks.',
-                'price' => 599.00,
-                'discount' => 10.00,
-                'tags' => ['agarbatti', 'holder', '3 pieces', 'decorative', 'brass'],
-                'views' => rand(100, 1000),
-            ],
-
-            // Brass Decoratives
-            [
-                'product_category_id' => $brassDecoratives->id,
-                'product_sub_category_id' => $brassSculptures->id,
-                'name' => 'Brass Ganesha Sculpture - Medium Size',
-                'product_id' => 'BD-GS-011',
-                'model' => 'EE-BGS-MED',
-                'short_description' => 'Handcrafted brass Ganesha sculpture for home and office decoration',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/brass-ganesha-medium.jpg',
-                'quantity' => 40,
-                'unit' => 'Piece',
-                'product_images' => [
-                    'uploads/products/images/brass-ganesha-medium-1.jpg',
-                    'uploads/products/images/brass-ganesha-medium-2.jpg'
-                ],
-                'long_description' => 'Beautiful medium-sized brass Ganesha sculpture crafted by skilled artisans. The sculpture features intricate details and traditional design. Perfect for home temples, office desks, or as a gift.',
-                'price' => 1499.00,
+                'long_description' => 'The Aloware Classic Pressure Cooker Grand 5L is ideal for medium families. Features heavy-bottom construction for better heat retention, ergonomic handles, and reliable safety valve system.',
+                'price' => 3299.00,
                 'discount' => 12.00,
-                'tags' => ['brass', 'ganesha', 'sculpture', 'handcrafted', 'medium'],
+                'tags' => ['pressure cooker', 'classic', '5 liter', 'family size', 'heavy bottom'],
                 'views' => rand(100, 1000),
             ],
             [
-                'product_category_id' => $brassDecoratives->id,
-                'product_sub_category_id' => $brassLamps->id,
-                'name' => 'Traditional Brass Diya Lamp - Set of 4',
-                'product_id' => 'BD-DL-012',
-                'model' => 'EE-BDL-4PC',
-                'short_description' => 'Set of 4 traditional brass diya lamps for festivals and daily use',
-                'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/brass-diya-set-4pc.jpg',
-                'quantity' => 90,
-                'unit' => 'Set',
+                'product_category_id' => $pressureCookers->id,
+                'product_sub_category_id' => $conturaCooker->id,
+                'name' => 'Aloware Contura Pressure Cooker - Prime 3L',
+                'product_id' => 'AL-CT-001',
+                'model' => 'AL-CT-PRIME-3L',
+                'short_description' => 'Modern pressure cooker with advanced safety features for 2-3 servings',
+                'has_variants' => true,
+                'thumbnail' => 'uploads/products/thumbnails/contura-cooker-3l.jpg',
+                'quantity' => 75,
+                'unit' => 'Piece',
                 'product_images' => [
-                    'uploads/products/images/brass-diya-set-4pc-1.jpg',
-                    'uploads/products/images/brass-diya-set-4pc-2.jpg'
+                    'uploads/products/images/contura-cooker-3l-1.jpg',
+                    'uploads/products/images/contura-cooker-3l-2.jpg'
                 ],
-                'long_description' => 'Set of 4 traditional brass diya lamps in different sizes. Perfect for Diwali celebrations, daily prayers, and creating warm ambiance. Each diya is handcrafted with attention to detail.',
-                'price' => 299.00,
-                'discount' => 5.00,
-                'tags' => ['brass', 'diya', 'lamp', '4 pieces', 'traditional'],
+                'long_description' => 'The Aloware Contura Pressure Cooker features modern design with enhanced safety mechanisms. Includes pressure indicator, ergonomic handles, and premium finish suitable for contemporary kitchens.',
+                'price' => 2899.00,
+                'discount' => 8.00,
+                'tags' => ['pressure cooker', 'contura', 'modern', 'safety features', 'contemporary'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $pressureCookers->id,
+                'product_sub_category_id' => $conturaCooker->id,
+                'name' => 'Aloware Contura Pressure Cooker - Grand 5L',
+                'product_id' => 'AL-CT-002',
+                'model' => 'AL-CT-GRAND-5L',
+                'short_description' => 'Modern pressure cooker with advanced safety features for 3-4 servings',
+                'has_variants' => true,
+                'thumbnail' => 'uploads/products/thumbnails/contura-cooker-5l.jpg',
+                'quantity' => 65,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/contura-cooker-5l-1.jpg',
+                    'uploads/products/images/contura-cooker-5l-2.jpg'
+                ],
+                'long_description' => 'The Aloware Contura Pressure Cooker Grand 5L combines style with functionality. Features innovative pressure release system, comfortable grip handles, and mirror finish for elegant appearance.',
+                'price' => 3699.00,
+                'discount' => 15.00,
+                'tags' => ['pressure cooker', 'contura', '5 liter', 'mirror finish', 'innovative'],
                 'views' => rand(100, 1000),
             ],
 
-            // Iron & Cast Iron Items
+            // Kadhai
             [
-                'product_category_id' => $ironItems->id,
-                'product_sub_category_id' => $castIronCookware->id,
-                'name' => 'Cast Iron Skillet - 10 Inch',
-                'product_id' => 'CI-SK-013',
-                'model' => 'EE-CIS-10IN',
-                'short_description' => 'Heavy-duty cast iron skillet for professional cooking',
-                'has_variants' => true,
-                'thumbnail' => 'uploads/products/thumbnails/cast-iron-skillet-10in.jpg',
-                'quantity' => 30,
+                'product_category_id' => $kadhai->id,
+                'product_sub_category_id' => $testerKadhai->id,
+                'name' => 'Aloware Kadhai Tester - 22cm',
+                'product_id' => 'AL-KD-001',
+                'model' => 'AL-KD-TESTER-22',
+                'short_description' => 'Small kadhai perfect for individual portions and testing recipes',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/kadhai-tester-22cm.jpg',
+                'quantity' => 120,
                 'unit' => 'Piece',
                 'product_images' => [
-                    'uploads/products/images/cast-iron-skillet-10in-1.jpg',
-                    'uploads/products/images/cast-iron-skillet-10in-2.jpg'
+                    'uploads/products/images/kadhai-tester-22cm-1.jpg',
+                    'uploads/products/images/kadhai-tester-22cm-2.jpg'
                 ],
-                'long_description' => '10-inch cast iron skillet perfect for searing, frying, and baking. Pre-seasoned and ready to use. Excellent heat retention and even cooking. Suitable for all heat sources including campfire.',
-                'price' => 1999.00,
-                'discount' => 8.00,
-                'tags' => ['cast iron', 'skillet', '10 inch', 'pre-seasoned', 'heavy duty'],
+                'long_description' => 'The Aloware Kadhai Tester 22cm is perfect for single servings and recipe testing. Features tri-ply construction for even heat distribution and sturdy handles for safe handling.',
+                'price' => 1299.00,
+                'discount' => 5.00,
+                'tags' => ['kadhai', 'tester', '22cm', 'individual', 'tri-ply'],
                 'views' => rand(100, 1000),
             ],
             [
-                'product_category_id' => $ironItems->id,
-                'product_sub_category_id' => $ironKadai->id,
-                'name' => 'Traditional Iron Kadai - Large Size',
-                'product_id' => 'IR-KAD-014',
-                'model' => 'EE-IK-LRG',
-                'short_description' => 'Large traditional iron kadai for authentic Indian cooking',
+                'product_category_id' => $kadhai->id,
+                'product_sub_category_id' => $snackKadhai->id,
+                'name' => 'Aloware Kadhai Snack - 24cm',
+                'product_id' => 'AL-KD-002',
+                'model' => 'AL-KD-SNACK-24',
+                'short_description' => 'Medium kadhai ideal for snacks and small family meals',
                 'has_variants' => false,
-                'thumbnail' => 'uploads/products/thumbnails/iron-kadai-large.jpg',
-                'quantity' => 25,
+                'thumbnail' => 'uploads/products/thumbnails/kadhai-snack-24cm.jpg',
+                'quantity' => 100,
                 'unit' => 'Piece',
                 'product_images' => [
-                    'uploads/products/images/iron-kadai-large-1.jpg',
-                    'uploads/products/images/iron-kadai-large-2.jpg'
+                    'uploads/products/images/kadhai-snack-24cm-1.jpg',
+                    'uploads/products/images/kadhai-snack-24cm-2.jpg'
                 ],
-                'long_description' => 'Large traditional iron kadai perfect for preparing authentic Indian dishes. Made from pure iron, it adds natural iron content to food. Ideal for deep frying and preparing large quantities.',
-                'price' => 1299.00,
+                'long_description' => 'The Aloware Kadhai Snack 24cm is designed for preparing snacks and small family portions. Features heavy-bottom construction and ergonomic handles for comfortable cooking.',
+                'price' => 1599.00,
+                'discount' => 8.00,
+                'tags' => ['kadhai', 'snack', '24cm', 'family', 'heavy bottom'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $kadhai->id,
+                'product_sub_category_id' => $mealKadhai->id,
+                'name' => 'Aloware Kadhai Meal - 26cm',
+                'product_id' => 'AL-KD-003',
+                'model' => 'AL-KD-MEAL-26',
+                'short_description' => 'Large kadhai perfect for family meals and everyday cooking',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/kadhai-meal-26cm.jpg',
+                'quantity' => 90,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/kadhai-meal-26cm-1.jpg',
+                    'uploads/products/images/kadhai-meal-26cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Kadhai Meal 26cm is perfect for family-size cooking. Features superior heat retention, comfortable grip handles, and induction-compatible magnetic base.',
+                'price' => 1899.00,
                 'discount' => 10.00,
-                'tags' => ['iron', 'kadai', 'large', 'traditional', 'authentic'],
+                'tags' => ['kadhai', 'meal', '26cm', 'family size', 'induction compatible'],
+                'views' => rand(100, 1000),
+            ],
+
+            // Fry Pans
+            [
+                'product_category_id' => $fryPans->id,
+                'product_sub_category_id' => $soloFryPan->id,
+                'name' => 'Aloware Fry Pan Solo - 20cm',
+                'product_id' => 'AL-FP-001',
+                'model' => 'AL-FP-SOLO-20',
+                'short_description' => 'Compact fry pan perfect for individual cooking needs',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/fry-pan-solo-20cm.jpg',
+                'quantity' => 150,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/fry-pan-solo-20cm-1.jpg',
+                    'uploads/products/images/fry-pan-solo-20cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Fry Pan Solo 20cm is designed for single-portion cooking. Features non-stick interior, riveted handles for durability, and compatible with all cooktops.',
+                'price' => 999.00,
+                'discount' => 5.00,
+                'tags' => ['fry pan', 'solo', '20cm', 'individual', 'non-stick'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $fryPans->id,
+                'product_sub_category_id' => $primeFryPan->id,
+                'name' => 'Aloware Fry Pan Prime - 22cm',
+                'product_id' => 'AL-FP-002',
+                'model' => 'AL-FP-PRIME-22',
+                'short_description' => 'Versatile fry pan ideal for small family cooking',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/fry-pan-prime-22cm.jpg',
+                'quantity' => 120,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/fry-pan-prime-22cm-1.jpg',
+                    'uploads/products/images/fry-pan-prime-22cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Fry Pan Prime 22cm offers versatility for small family cooking. Features tri-ply bottom for even heating and ergonomic handle design for comfortable use.',
+                'price' => 1299.00,
+                'discount' => 8.00,
+                'tags' => ['fry pan', 'prime', '22cm', 'versatile', 'tri-ply'],
+                'views' => rand(100, 1000),
+            ],
+
+            // Sauce Pans
+            [
+                'product_category_id' => $saucePans->id,
+                'product_sub_category_id' => $soloSaucePan->id,
+                'name' => 'Aloware Sauce Pan Solo - 16cm',
+                'product_id' => 'AL-SP-001',
+                'model' => 'AL-SP-SOLO-16',
+                'short_description' => 'Small sauce pan perfect for sauces and small quantities',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/sauce-pan-solo-16cm.jpg',
+                'quantity' => 130,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/sauce-pan-solo-16cm-1.jpg',
+                    'uploads/products/images/sauce-pan-solo-16cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Sauce Pan Solo 16cm is perfect for preparing sauces and heating small quantities. Features pour-friendly rim and heat-resistant handles.',
+                'price' => 899.00,
+                'discount' => 0.00,
+                'tags' => ['sauce pan', 'solo', '16cm', 'sauces', 'pour-friendly'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $saucePans->id,
+                'product_sub_category_id' => $primeSaucePan->id,
+                'name' => 'Aloware Sauce Pan Prime - 18cm',
+                'product_id' => 'AL-SP-002',
+                'model' => 'AL-SP-PRIME-18',
+                'short_description' => 'Medium sauce pan for everyday cooking needs',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/sauce-pan-prime-18cm.jpg',
+                'quantity' => 110,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/sauce-pan-prime-18cm-1.jpg',
+                    'uploads/products/images/sauce-pan-prime-18cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Sauce Pan Prime 18cm is designed for everyday cooking tasks. Features tri-ply construction for superior heat conduction and comfortable stay-cool handles.',
+                'price' => 1199.00,
+                'discount' => 5.00,
+                'tags' => ['sauce pan', 'prime', '18cm', 'everyday', 'stay-cool handles'],
+                'views' => rand(100, 1000),
+            ],
+
+            // Tope
+            [
+                'product_category_id' => $tope->id,
+                'product_sub_category_id' => $testerTope->id,
+                'name' => 'Aloware Tope Tester - 18cm',
+                'product_id' => 'AL-TP-001',
+                'model' => 'AL-TP-TESTER-18',
+                'short_description' => 'Small tope perfect for boiling and steaming small portions',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tope-tester-18cm.jpg',
+                'quantity' => 140,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tope-tester-18cm-1.jpg',
+                    'uploads/products/images/tope-tester-18cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tope Tester 18cm is ideal for boiling small quantities and steaming. Features heavy-bottom construction for uniform heating and comfortable handles.',
+                'price' => 799.00,
+                'discount' => 0.00,
+                'tags' => ['tope', 'tester', '18cm', 'boiling', 'steaming'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $tope->id,
+                'product_sub_category_id' => $snackTope->id,
+                'name' => 'Aloware Tope Snack - 20cm',
+                'product_id' => 'AL-TP-002',
+                'model' => 'AL-TP-SNACK-20',
+                'short_description' => 'Medium tope for snacks and light meal preparation',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tope-snack-20cm.jpg',
+                'quantity' => 120,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tope-snack-20cm-1.jpg',
+                    'uploads/products/images/tope-snack-20cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tope Snack 20cm is perfect for preparing snacks and light meals. Features mirror finish interior and ergonomic handle design.',
+                'price' => 999.00,
+                'discount' => 5.00,
+                'tags' => ['tope', 'snack', '20cm', 'light meals', 'mirror finish'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $tope->id,
+                'product_sub_category_id' => $mealTope->id,
+                'name' => 'Aloware Tope Meal - 22cm',
+                'product_id' => 'AL-TP-003',
+                'model' => 'AL-TP-MEAL-22',
+                'short_description' => 'Large tope for family meal preparation',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tope-meal-22cm.jpg',
+                'quantity' => 100,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tope-meal-22cm-1.jpg',
+                    'uploads/products/images/tope-meal-22cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tope Meal 22cm is designed for family-size cooking. Features tri-ply bottom for superior heat retention and dishwasher-safe construction.',
+                'price' => 1299.00,
+                'discount' => 8.00,
+                'tags' => ['tope', 'meal', '22cm', 'family size', 'dishwasher safe'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $tope->id,
+                'product_sub_category_id' => $feastTope->id,
+                'name' => 'Aloware Tope Feast - 24cm',
+                'product_id' => 'AL-TP-004',
+                'model' => 'AL-TP-FEAST-24',
+                'short_description' => 'Extra large tope for feast preparation and large gatherings',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tope-feast-24cm.jpg',
+                'quantity' => 80,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tope-feast-24cm-1.jpg',
+                    'uploads/products/images/tope-feast-24cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tope Feast 24cm is perfect for large gatherings and feast preparation. Features extra-thick bottom and reinforced handles for heavy-duty use.',
+                'price' => 1599.00,
+                'discount' => 10.00,
+                'tags' => ['tope', 'feast', '24cm', 'large gatherings', 'heavy duty'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $tope->id,
+                'product_sub_category_id' => $banquetTope->id,
+                'name' => 'Aloware Tope Banquet - 26cm (with Handles)',
+                'product_id' => 'AL-TP-005',
+                'model' => 'AL-TP-BANQUET-26H',
+                'short_description' => 'Professional size tope with handles for banquet cooking',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tope-banquet-26cm-handles.jpg',
+                'quantity' => 60,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tope-banquet-26cm-handles-1.jpg',
+                    'uploads/products/images/tope-banquet-26cm-handles-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tope Banquet 26cm with handles is designed for professional and banquet-style cooking. Features dual handles for safe handling and commercial-grade construction.',
+                'price' => 2099.00,
+                'discount' => 12.00,
+                'tags' => ['tope', 'banquet', '26cm', 'professional', 'dual handles'],
+                'views' => rand(100, 1000),
+            ],
+
+            // Cookware Sets
+            [
+                'product_category_id' => $cookwareSets->id,
+                'product_sub_category_id' => $starterSet->id,
+                'name' => 'Aloware Starter Cookware Set - 5 Pieces',
+                'product_id' => 'AL-CS-001',
+                'model' => 'AL-CS-STARTER-5PC',
+                'short_description' => 'Complete starter set with essential cookware for new kitchens',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/starter-cookware-set-5pc.jpg',
+                'quantity' => 50,
+                'unit' => 'Set',
+                'product_images' => [
+                    'uploads/products/images/starter-cookware-set-5pc-1.jpg',
+                    'uploads/products/images/starter-cookware-set-5pc-2.jpg',
+                    'uploads/products/images/starter-cookware-set-5pc-3.jpg'
+                ],
+                'long_description' => 'The Aloware Starter Cookware Set includes 5 essential pieces: sauce pan, fry pan, tope, kadhai, and pressure cooker. Perfect for new kitchens and small families. All pieces feature tri-ply construction and are induction compatible.',
+                'price' => 4999.00,
+                'discount' => 20.00,
+                'tags' => ['cookware set', 'starter', '5 pieces', 'essential', 'new kitchen'],
+                'views' => rand(100, 1000),
+            ],
+            [
+                'product_category_id' => $cookwareSets->id,
+                'product_sub_category_id' => $familySet->id,
+                'name' => 'Aloware Family Cookware Set - 8 Pieces',
+                'product_id' => 'AL-CS-002',
+                'model' => 'AL-CS-FAMILY-8PC',
+                'short_description' => 'Comprehensive family set with complete range of cookware',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/family-cookware-set-8pc.jpg',
+                'quantity' => 35,
+                'unit' => 'Set',
+                'product_images' => [
+                    'uploads/products/images/family-cookware-set-8pc-1.jpg',
+                    'uploads/products/images/family-cookware-set-8pc-2.jpg',
+                    'uploads/products/images/family-cookware-set-8pc-3.jpg'
+                ],
+                'long_description' => 'The Aloware Family Cookware Set includes 8 pieces covering all cooking needs: multiple sauce pans, fry pans, tope, kadhai, and pressure cooker. Ideal for families and complete kitchen setup.',
+                'price' => 7999.00,
+                'discount' => 25.00,
+                'tags' => ['cookware set', 'family', '8 pieces', 'complete', 'comprehensive'],
+                'views' => rand(100, 1000),
+            ],
+
+            // Tri-Ply Cookware
+            [
+                'product_category_id' => $triPlyCookware->id,
+                'product_sub_category_id' => $triPlySaucePans->id,
+                'name' => 'Aloware Tri-Ply Sauce Pan Premium - 18cm',
+                'product_id' => 'AL-TP-001',
+                'model' => 'AL-TP-PREMIUM-18',
+                'short_description' => 'Premium tri-ply sauce pan with aluminum core for superior heat distribution',
+                'has_variants' => false,
+                'thumbnail' => 'uploads/products/thumbnails/tri-ply-sauce-pan-18cm.jpg',
+                'quantity' => 70,
+                'unit' => 'Piece',
+                'product_images' => [
+                    'uploads/products/images/tri-ply-sauce-pan-18cm-1.jpg',
+                    'uploads/products/images/tri-ply-sauce-pan-18cm-2.jpg'
+                ],
+                'long_description' => 'The Aloware Tri-Ply Sauce Pan Premium features three-layer construction with stainless steel exterior, aluminum core, and food-grade stainless steel interior. Ensures even heating and energy-efficient cooking.',
+                'price' => 1799.00,
+                'discount' => 8.00,
+                'tags' => ['tri-ply', 'sauce pan', 'premium', 'aluminum core', 'energy efficient'],
                 'views' => rand(100, 1000),
             ],
         ];

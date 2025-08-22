@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Search Results for "{{ $query }}" - Exvora Elite')
+@section('title', 'Search Results for "{{ $query }}" - Aloware')
 
 @section('content')
     <!-- Breadcrumb -->
@@ -24,14 +24,14 @@
                         <p class="lead mb-0">Results for "<span class="search-term text-gold">{{ $query }}</span>"
                         </p>
                     @else
-                        <p class="lead mb-0">Enter a search term to find products</p>
+                        <p class="lead mb-0">Enter a search term to find cookware products</p>
                     @endif
                 </div>
                 <div class="col-lg-4">
                     <div class="search-box position-relative">
                         <form action="{{ route('products.search') }}" method="GET" class="d-flex">
                             <input type="text" class="form-control search-input" name="q"
-                                placeholder="Search products..." value="{{ $query }}">
+                                placeholder="Search cookware..." value="{{ $query }}">
                             <button class="btn btn-warning ms-2" type="submit">
                                 <i class="fas fa-search"></i>
                             </button>
@@ -64,15 +64,16 @@
 
                                     <div class="card-body">
                                         <h5 class="card-title">{{ $product->name }}</h5>
-                                        <div class="price">₹ 500 - 1,500 / Piece</div>
-                                        <div class="moq">25 Piece (MOQ)</div>
+                                        <div class="price">₹ 1,200 - 3,500 / Piece</div>
+                                        <div class="moq">1 Piece (MOQ)</div>
                                         <div class="mb-2">
                                             <span class="business-type">Manufacturer</span>
+                                            <span class="badge bg-success ms-2">Tri-Ply</span>
                                         </div>
 
                                         <div class="d-flex gap-2">
                                             <button class="btn btn-primary btn-sm flex-fill"
-                                                onclick="showEnquiryModal(1, '{{ $product->name }}', '₹ 500 - 1,500')">
+                                                onclick="showEnquiryModal(1, '{{ $product->name }}', '₹ 1,200 - 3,500')">
                                                 Enquiry Now
                                             </button>
                                             <a href="{{ url('/products/' . $product->slug) }}"
@@ -92,7 +93,7 @@
                     <div class="no-results">
                         <i class="fas fa-search"></i>
                         <h4>No Results Found</h4>
-                        <p>We couldn't find any products matching "<strong>{{ $query }}</strong>"</p>
+                        <p>We couldn't find any cookware products matching "<strong>{{ $query }}</strong>"</p>
                         <p class="text-muted">Try searching with different keywords or browse our categories below.</p>
 
                         <div class="mt-4">
@@ -112,19 +113,19 @@
                     <div class="row">
                         <div class="col-lg-8 mx-auto">
                             <div class="text-center">
-                                <h4 class="mb-4">Search Our Products</h4>
-                                <p class="text-muted mb-4">Enter keywords to find the products you're looking for</p>
+                                <h4 class="mb-4">Search Our Cookware Collection</h4>
+                                <p class="text-muted mb-4">Enter keywords to find the premium tri-ply cookware you're looking for</p>
                             </div>
 
                             <div class="bg-light p-4 rounded">
                                 <h5 class="mb-3">Search Tips:</h5>
                                 <ul class="list-unstyled">
                                     <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Try product names like
-                                        "Pooja Thali", "Incense Burner"</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Search by material like
-                                        "Brass", "Copper", "Steel"</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use categories like
-                                        "Kitchen", "Religious", "Decorative"</li>
+                                        "Pressure Cooker", "Kadhai", "Fry Pan"</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Search by type like
+                                        "Classic Cooker", "Contura", "Tri-Ply"</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use features like
+                                        "Induction", "Dishwasher Safe", "Stainless Steel"</li>
                                     <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Try shorter, more
                                         general terms for better results</li>
                                 </ul>
@@ -148,22 +149,22 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="d-flex flex-wrap gap-2 justify-content-center">
-                            <a href="{{ route('products.search', ['q' => 'pooja thali']) }}"
-                                class="btn btn-outline-primary btn-sm">Pooja Thali</a>
-                            <a href="{{ route('products.search', ['q' => 'incense burner']) }}"
-                                class="btn btn-outline-primary btn-sm">Incense Burner</a>
-                            <a href="{{ route('products.search', ['q' => 'copper items']) }}"
-                                class="btn btn-outline-primary btn-sm">Copper Items</a>
-                            <a href="{{ route('products.search', ['q' => 'brass items']) }}"
-                                class="btn btn-outline-primary btn-sm">Brass Items</a>
-                            <a href="{{ route('products.search', ['q' => 'steel kadai']) }}"
-                                class="btn btn-outline-primary btn-sm">Steel Kadai</a>
-                            <a href="{{ route('products.search', ['q' => 'gift set']) }}"
-                                class="btn btn-outline-primary btn-sm">Gift Set</a>
-                            <a href="{{ route('products.search', ['q' => 'masala box']) }}"
-                                class="btn btn-outline-primary btn-sm">Masala Box</a>
-                            <a href="{{ route('products.search', ['q' => 'tea light']) }}"
-                                class="btn btn-outline-primary btn-sm">Tea Light</a>
+                            <a href="{{ route('products.search', ['q' => 'pressure cooker']) }}"
+                                class="btn btn-outline-primary btn-sm">Pressure Cooker</a>
+                            <a href="{{ route('products.search', ['q' => 'kadhai']) }}"
+                                class="btn btn-outline-primary btn-sm">Kadhai</a>
+                            <a href="{{ route('products.search', ['q' => 'fry pan']) }}"
+                                class="btn btn-outline-primary btn-sm">Fry Pan</a>
+                            <a href="{{ route('products.search', ['q' => 'sauce pan']) }}"
+                                class="btn btn-outline-primary btn-sm">Sauce Pan</a>
+                            <a href="{{ route('products.search', ['q' => 'tope']) }}"
+                                class="btn btn-outline-primary btn-sm">Tope</a>
+                            <a href="{{ route('products.search', ['q' => 'tri-ply']) }}"
+                                class="btn btn-outline-primary btn-sm">Tri-Ply</a>
+                            <a href="{{ route('products.search', ['q' => 'induction']) }}"
+                                class="btn btn-outline-primary btn-sm">Induction Compatible</a>
+                            <a href="{{ route('products.search', ['q' => 'contura']) }}"
+                                class="btn btn-outline-primary btn-sm">Contura Series</a>
                         </div>
                     </div>
                 </div>
@@ -176,17 +177,17 @@
         <div class="container">
             <div class="section-title">
                 <h2>Browse by <span>Category</span></h2>
-                <p>Explore our product categories to find exactly what you need</p>
+                <p>Explore our cookware categories to find exactly what you need</p>
             </div>
 
             <div class="row">
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="category-card">
-                        <img src="{{ asset('images/categories/pooja-thali.jpg') }}" alt="Pooja Thali Sets">
+                        <img src="{{ asset('images/categories/classic-cookers.jpg') }}" alt="Classic Cookers">
                         <div class="card-body">
-                            <h6>Pooja Thali Sets</h6>
-                            <p class="small text-muted mb-3">Traditional and modern designs</p>
-                            <a href="{{ route('products.category', 'pooja-thali') }}"
+                            <h6>Classic Cookers</h6>
+                            <p class="small text-muted mb-3">Traditional pressure cookers</p>
+                            <a href="{{ route('products.category', 'classic-cookers') }}"
                                 class="btn btn-primary btn-sm">Explore</a>
                         </div>
                     </div>
@@ -194,11 +195,11 @@
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="category-card">
-                        <img src="{{ asset('images/categories/incense-burners.jpg') }}" alt="Incense Burners">
+                        <img src="{{ asset('images/categories/contura-cookers.jpg') }}" alt="Contura Cookers">
                         <div class="card-body">
-                            <h6>Incense Burners</h6>
-                            <p class="small text-muted mb-3">Dhoop burners and holders</p>
-                            <a href="{{ route('products.category', 'incense-burners') }}"
+                            <h6>Contura Cookers</h6>
+                            <p class="small text-muted mb-3">Advanced safety cookers</p>
+                            <a href="{{ route('products.category', 'contura-cookers') }}"
                                 class="btn btn-primary btn-sm">Explore</a>
                         </div>
                     </div>
@@ -206,11 +207,11 @@
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="category-card">
-                        <img src="{{ asset('images/categories/copper-items.jpg') }}" alt="Copper Items">
+                        <img src="{{ asset('images/categories/kadhai-collection.jpg') }}" alt="Kadhai Collection">
                         <div class="card-body">
-                            <h6>Copper Items</h6>
-                            <p class="small text-muted mb-3">Health and traditional products</p>
-                            <a href="{{ route('products.category', 'copper-items') }}"
+                            <h6>Kadhai Collection</h6>
+                            <p class="small text-muted mb-3">Tri-ply kadhai without lid</p>
+                            <a href="{{ route('products.category', 'kadhai-collection') }}"
                                 class="btn btn-primary btn-sm">Explore</a>
                         </div>
                     </div>
@@ -218,11 +219,59 @@
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="category-card">
-                        <img src="{{ asset('images/categories/steel-items.jpg') }}" alt="Steel Items">
+                        <img src="{{ asset('images/categories/fry-pans.jpg') }}" alt="Fry Pans">
                         <div class="card-body">
-                            <h6>Steel Items</h6>
-                            <p class="small text-muted mb-3">Modern kitchen accessories</p>
-                            <a href="{{ route('products.category', 'steel-items') }}"
+                            <h6>Fry Pans</h6>
+                            <p class="small text-muted mb-3">Professional frying pans</p>
+                            <a href="{{ route('products.category', 'fry-pans') }}"
+                                class="btn btn-primary btn-sm">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="category-card">
+                        <img src="{{ asset('images/categories/sauce-pans.jpg') }}" alt="Sauce Pans">
+                        <div class="card-body">
+                            <h6>Sauce Pans</h6>
+                            <p class="small text-muted mb-3">Perfect for sauces and gravies</p>
+                            <a href="{{ route('products.category', 'sauce-pans') }}"
+                                class="btn btn-primary btn-sm">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="category-card">
+                        <img src="{{ asset('images/categories/tope-collection.jpg') }}" alt="Tope Collection">
+                        <div class="card-body">
+                            <h6>Tope Collection</h6>
+                            <p class="small text-muted mb-3">Multi-purpose cooking vessels</p>
+                            <a href="{{ route('products.category', 'tope-collection') }}"
+                                class="btn btn-primary btn-sm">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="category-card">
+                        <img src="{{ asset('images/categories/tri-ply-cookware.jpg') }}" alt="Tri-Ply Cookware">
+                        <div class="card-body">
+                            <h6>Tri-Ply Cookware</h6>
+                            <p class="small text-muted mb-3">3-layer construction cookware</p>
+                            <a href="{{ route('products.category', 'tri-ply-cookware') }}"
+                                class="btn btn-primary btn-sm">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="category-card">
+                        <img src="{{ asset('images/categories/professional-sets.jpg') }}" alt="Professional Sets">
+                        <div class="card-body">
+                            <h6>Professional Sets</h6>
+                            <p class="small text-muted mb-3">Complete cookware sets</p>
+                            <a href="{{ route('products.category', 'professional-sets') }}"
                                 class="btn btn-primary btn-sm">Explore</a>
                         </div>
                     </div>
@@ -261,7 +310,7 @@
                                     <option value="Piece">Piece</option>
                                     <option value="Set">Set</option>
                                     <option value="Dozen">Dozen</option>
-                                    <option value="Kg">Kg</option>
+                                    <option value="Liter">Liter</option>
                                 </select>
                             </div>
                         </div>
@@ -288,7 +337,7 @@
                         <div class="mb-3">
                             <label for="enquiry_requirements" class="form-label">Requirement Details</label>
                             <textarea class="form-control" id="enquiry_requirements" name="requirements" rows="3"
-                                placeholder="Tell us about your specific requirements..."></textarea>
+                                placeholder="Tell us about your cookware requirements..."></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -330,5 +379,18 @@
                 }
             });
         @endif
+
+        // Enhanced enquiry modal function
+        function showEnquiryModal(productId, productName, price) {
+            document.getElementById('enquiry_product_id').value = productId;
+            document.getElementById('enquiry_product_name').textContent = productName;
+            document.getElementById('enquiry_price').textContent = price;
+            
+            // Pre-fill some values for cookware
+            document.getElementById('enquiry_quantity').value = 1;
+            
+            const modal = new bootstrap.Modal(document.getElementById('enquiryModal'));
+            modal.show();
+        }
     </script>
 @endpush

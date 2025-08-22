@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Product Detail - Exvora Elite | Premium Stailness Steel Products')
+@section('title', 'Product Detail - Aloware | Premium Tri-Ply Stainless Steel Cookware')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/website/css/productshow.css') }}">
@@ -38,7 +38,7 @@
                                 <div class="placeholder-main-image"
                                     onclick="openImageLightbox('{{ asset('assets/brand/logo.png') }}')">
                                     <div>
-                                        <i class="fas fa-image"></i>
+                                        <i class="fas fa-utensils"></i>
                                         <div>{{ $product->name }}</div>
                                         <small>Click to view</small>
                                     </div>
@@ -58,7 +58,7 @@
                                         <div class="placeholder-thumbnail" onclick="changeMainImage(this)"
                                             data-image="{{ asset('assets/brand/logo.png') }}">
                                             <div>
-                                                <i class="fas fa-image"></i>
+                                                <i class="fas fa-utensils"></i>
                                                 <div style="font-size: 10px;">View {{ $index + 1 }}</div>
                                             </div>
                                         </div>
@@ -70,7 +70,7 @@
                                     <div class="placeholder-thumbnail" onclick="changeMainImage(this)"
                                         data-image="{{ asset('assets/brand/logo.png') }}">
                                         <div>
-                                            <i class="fas fa-image"></i>
+                                            <i class="fas fa-utensils"></i>
                                             <div style="font-size: 10px;">View {{ $i }}</div>
                                         </div>
                                     </div>
@@ -106,7 +106,7 @@
                         @endif
 
                         <div class="business-type">
-                            <i class="fas fa-industry me-2"></i>Full Spectrum Supplier
+                            <i class="fas fa-industry me-2"></i>Premium Cookware Manufacturer
                         </div>
 
                         @if ($product->short_description)
@@ -114,6 +114,25 @@
                                 <p class="lead">{{ $product->short_description }}</p>
                             </div>
                         @endif
+
+                        <!-- Product Features -->
+                        <div class="product-features mb-4">
+                            <h6><i class="fas fa-star me-2"></i>Key Features:</h6>
+                            <div class="row">
+                                <div class="col-6 mb-2">
+                                    <small class="text-success"><i class="fas fa-check me-1"></i>Tri-Ply Construction</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-success"><i class="fas fa-check me-1"></i>Induction Compatible</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-success"><i class="fas fa-check me-1"></i>Dishwasher Safe</small>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <small class="text-success"><i class="fas fa-check me-1"></i>Food Grade Safe</small>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Product Specifications -->
                         <div class="product-specs">
@@ -123,7 +142,7 @@
                                     <strong>Product ID:</strong> {{ $product->product_id ?? 'N/A' }}
                                 </div>
                                 <div class="col-md-6">
-                                    <strong>Category:</strong> {{ $product->category->name ?? 'General' }}
+                                    <strong>Category:</strong> {{ $product->category->name ?? 'Cookware' }}
                                 </div>
                                 @if ($product->subCategory)
                                     <div class="col-md-6 mt-2">
@@ -190,7 +209,7 @@
                                         </option>
                                         <option value="Set">Set</option>
                                         <option value="Dozen">Dozen</option>
-                                        <option value="Kg">Kg</option>
+                                        <option value="Liter">Liter</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-2">
@@ -255,7 +274,7 @@
                             </tr>
                             <tr>
                                 <th>Category</th>
-                                <td>{{ $product->category->name ?? 'General' }}</td>
+                                <td>{{ $product->category->name ?? 'Cookware' }}</td>
                             </tr>
                             @if ($product->subCategory)
                                 <tr>
@@ -275,8 +294,8 @@
                     <table class="table spec-table">
                         <tbody>
                             <tr>
-                                <th>Condition</th>
-                                <td>New</td>
+                                <th>Construction</th>
+                                <td>Tri-Ply Stainless Steel</td>
                             </tr>
                             <tr>
                                 <th>Country of Origin</th>
@@ -284,7 +303,15 @@
                             </tr>
                             <tr>
                                 <th>Material</th>
-                                <td>Premium Stailness Steel Stailness Steel</td>
+                                <td>SS 304 Interior + Aluminum Core + SS 430 Exterior</td>
+                            </tr>
+                            <tr>
+                                <th>Compatibility</th>
+                                <td>Gas, Induction, Ceramic Cooktops</td>
+                            </tr>
+                            <tr>
+                                <th>Care Instructions</th>
+                                <td>Dishwasher Safe, Hand Wash Recommended</td>
                             </tr>
                             @if ($product->has_variants)
                                 <tr>
@@ -294,11 +321,11 @@
                             @endif
                             <tr>
                                 <th>Delivery Time</th>
-                                <td>7-15 Days</td>
+                                <td>3-7 Days (Amazon/Flipkart), 7-15 Days (Direct)</td>
                             </tr>
                             <tr>
                                 <th>Payment Terms</th>
-                                <td>T/T, L/C, Cash</td>
+                                <td>UPI, Cards, Net Banking, NEFT</td>
                             </tr>
                         </tbody>
                     </table>
@@ -313,7 +340,7 @@
             <div class="container">
                 <div class="section-title text-center mb-5">
                     <h2>Related <span style="color: var(--gold, #D4A574);">Products</span></h2>
-                    <p>Explore more products from our collection</p>
+                    <p>Explore more cookware from our collection</p>
                 </div>
 
                 <div class="row">
@@ -326,7 +353,7 @@
                                 @else
                                     <div class="placeholder-related-image">
                                         <div>
-                                            <i class="fas fa-image"></i>
+                                            <i class="fas fa-utensils"></i>
                                             <div>{{ Str::limit($relatedProduct->name, 20) }}</div>
                                         </div>
                                     </div>
@@ -407,7 +434,7 @@
                                     </option>
                                     <option value="Set">Set</option>
                                     <option value="Dozen">Dozen</option>
-                                    <option value="Kg">Kg</option>
+                                    <option value="Liter">Liter</option>
                                     <option value="Box">Box</option>
                                     <option value="Carton">Carton</option>
                                 </select>
@@ -432,7 +459,7 @@
                                 <input type="tel" class="form-control" id="enquiry_mobile" name="phone"
                                     placeholder="Enter phone number with country code" required>
                                 <div class="invalid-feedback">Please enter a valid phone number (5-15 digits)</div>
-                                <div class="form-text">Include country code (e.g., +91 9876543210, +1 234-567-8900)</div>
+                                <div class="form-text">Include country code (e.g., +91 7428862447, +1 234-567-8900)</div>
                             </div>
                         </div>
 

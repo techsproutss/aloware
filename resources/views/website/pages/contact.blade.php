@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us - Exvora Elite | Get in Touch')
+@section('title', 'Contact Us - Aloware | Get in Touch')
 
 @section('content')
     <!-- Breadcrumb -->
@@ -19,7 +19,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h1 class="mb-3 text-white">Contact Us</h1>
-                    <p class="lead mb-0">Get in touch with us for any inquiries, custom orders, or business partnerships</p>
+                    <p class="lead mb-0">Get in touch with us for any inquiries, cookware orders, or business partnerships</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <i class="fas fa-phone fa-4x text-gold"></i>
@@ -121,14 +121,13 @@
                                     </option>
                                     <option value="Bulk Order" {{ old('subject') == 'Bulk Order' ? 'selected' : '' }}>Bulk
                                         Order</option>
-                                    <option value="Custom Manufacturing"
-                                        {{ old('subject') == 'Custom Manufacturing' ? 'selected' : '' }}>Custom
-                                        Manufacturing</option>
+                                    <option value="Cookware Consultation"
+                                        {{ old('subject') == 'Cookware Consultation' ? 'selected' : '' }}>Cookware Consultation</option>
                                     <option value="Business Partnership"
                                         {{ old('subject') == 'Business Partnership' ? 'selected' : '' }}>Business
                                         Partnership</option>
-                                    <option value="Export Enquiry"
-                                        {{ old('subject') == 'Export Enquiry' ? 'selected' : '' }}>Export Enquiry</option>
+                                    <option value="Dealer Enquiry"
+                                        {{ old('subject') == 'Dealer Enquiry' ? 'selected' : '' }}>Dealer Enquiry</option>
                                     <option value="General Support"
                                         {{ old('subject') == 'General Support' ? 'selected' : '' }}>General Support
                                     </option>
@@ -143,7 +142,7 @@
                             <div class="mb-3">
                                 <label for="contact_message" class="form-label">Message *</label>
                                 <textarea class="form-control @error('message') is-invalid @enderror" id="contact_message" name="message"
-                                    rows="6" placeholder="Tell us about your requirements..." required>{{ old('message') }}</textarea>
+                                    rows="6" placeholder="Tell us about your cookware requirements..." required>{{ old('message') }}</textarea>
                                 <div class="form-text">Maximum 2000 characters</div>
                                 @error('message')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -177,9 +176,9 @@
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <strong>Address</strong><br>
-                                1/403, Anand Darshan Building,<br>
-                                Anand Vihar Complex, Kharegaon,<br>
-                                Kalwa (East), Thane 400605
+                                B - 6/7, Industrial Estate,<br>
+                                Gorakhnath Road,<br>
+                                Gorakhpur - 273015, Uttar Pradesh
                             </div>
                         </div>
 
@@ -187,7 +186,7 @@
                             <i class="fas fa-phone"></i>
                             <div>
                                 <strong>Phone</strong><br>
-                                <a href="tel:+919004432488" class="text-white">+91 90044 32488</a>
+                                <a href="tel:+917428862447" class="text-white">+91 74288 62447</a>
                             </div>
                         </div>
 
@@ -195,8 +194,8 @@
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <strong>Email</strong><br>
-                                <a href="mailto:info.exvoraelite@gmail.com"
-                                    class="text-white">info.exvoraelite@gmail.com</a>
+                                <a href="mailto:info@aloware.com"
+                                    class="text-white">info@aloware.com</a>
                             </div>
                         </div>
 
@@ -204,7 +203,7 @@
                             <i class="fas fa-globe"></i>
                             <div>
                                 <strong>Website</strong><br>
-                                <a href="https://exvoraelite.com" class="text-white">www.exvoraelite.com</a>
+                                <a href="https://aloware.com" class="text-white">www.aloware.com</a>
                             </div>
                         </div>
 
@@ -212,14 +211,12 @@
                             <i class="fas fa-clock"></i>
                             <div>
                                 <strong>Business Hours</strong><br>
-                                Mon - Sat: 9:00 AM - 7:00 PM<br>
+                                Mon - Sat: 9:00 AM - 6:00 PM<br>
                                 Sunday: Closed
                             </div>
                         </div>
 
                         <hr class="my-4">
-
-                        
 
                         <h5 class="text-white"><i class="fas fa-share-alt me-2"></i>Follow Us</h5>
                         <div class="social-links">
@@ -235,7 +232,7 @@
                             <a href="#" class="text-white me-3" title="LinkedIn">
                                 <i class="fab fa-linkedin-in fa-lg"></i>
                             </a>
-                            <a href="https://wa.me/919004432488" class="text-white" title="WhatsApp" target="_blank">
+                            <a href="https://wa.me/917428862447" class="text-white" title="WhatsApp" target="_blank">
                                 <i class="fab fa-whatsapp fa-lg"></i>
                             </a>
                         </div>
@@ -250,15 +247,15 @@
         <div class="container">
             <div class="section-title">
                 <h2>Find <span>Our Location</span></h2>
-                <p>Visit our showroom and manufacturing facility in Kalwa (East), Thane</p>
+                <p>Visit our manufacturing facility in Gorakhpur, Uttar Pradesh</p>
             </div>
 
             <div class="row">
                 <div class="col-12">
                     <div class="map-container" style="height: 400px; border-radius: 15px; overflow: hidden;">
-                        <!-- Google Maps Embed -->
+                        <!-- Google Maps Embed for Gorakhpur -->
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.5428465168586!2d72.99051931494295!3d19.186166987032076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b8f7f9a5ed9b%3A0x1d02d7b6f7e5d7b6!2sKalwa%2C%20Thane%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1634567890123"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3563.123456789!2d83.36296!3d26.76004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDQ1JzM2LjEiTiA4M8KwMjEnNDYuNyJF!5e0!3m2!1sen!2sin!4v1634567890123"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
@@ -273,7 +270,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Frequently Asked <span>Questions</span></h2>
-                <p>Quick answers to common questions about our products and services</p>
+                <p>Quick answers to common questions about our cookware products and services</p>
             </div>
 
             <div class="row justify-content-center">
@@ -283,14 +280,14 @@
                             <h2 class="accordion-header" id="faq1">
                                 <button class="accordion-button" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapse1">
-                                    What is the minimum order quantity (MOQ)?
+                                    What is tri-ply construction in Aloware cookware?
                                 </button>
                             </h2>
                             <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    The minimum order quantity varies by product. Most of our products have an MOQ ranging
-                                    from 10-50 pieces. Please check individual product pages or contact us for specific MOQ
-                                    requirements.
+                                    Tri-ply construction means our cookware has three layers: SS 304 food-grade interior, 
+                                    pure aluminum core, and SS 430 magnetic exterior. This ensures even heat distribution, 
+                                    faster cooking, and energy efficiency while being compatible with all cooktops including induction.
                                 </div>
                             </div>
                         </div>
@@ -299,14 +296,14 @@
                             <h2 class="accordion-header" id="faq2">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapse2">
-                                    Do you offer custom manufacturing?
+                                    Are Aloware products induction compatible?
                                 </button>
                             </h2>
                             <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Yes, we offer custom manufacturing services. You can provide your designs,
-                                    specifications, or samples, and we can manufacture products according to your
-                                    requirements. Contact us with your custom requirements for a detailed quote.
+                                    Yes, all Aloware cookware is induction compatible due to the SS 430 magnetic exterior. 
+                                    Our products work seamlessly on gas, induction, and ceramic cooktops. The magnetic base 
+                                    ensures efficient heat transfer on induction surfaces.
                                 </div>
                             </div>
                         </div>
@@ -320,9 +317,9 @@
                             </h2>
                             <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Standard delivery time ranges from 7-15 days depending on the product and quantity. For
-                                    bulk orders or custom manufacturing, delivery may take 15-30 days. Express delivery
-                                    options are available for urgent requirements.
+                                    Standard delivery time ranges from 3-7 days through Amazon and Flipkart. For bulk orders 
+                                    or direct orders, delivery may take 7-15 days. We provide tracking information for all 
+                                    shipments to keep you updated on your order status.
                                 </div>
                             </div>
                         </div>
@@ -331,14 +328,14 @@
                             <h2 class="accordion-header" id="faq4">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapse4">
-                                    Do you export internationally?
+                                    Are Aloware products dishwasher safe?
                                 </button>
                             </h2>
                             <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Yes, we export our products worldwide. We have experience in international shipping and
-                                    can handle all export documentation. Contact us for international shipping rates and
-                                    requirements.
+                                    Yes, all Aloware cookware is dishwasher safe. However, we recommend hand washing with 
+                                    mild detergent to maintain the polish and extend the life of your cookware. Avoid harsh 
+                                    abrasives that might scratch the surface.
                                 </div>
                             </div>
                         </div>
@@ -352,9 +349,9 @@
                             </h2>
                             <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    We accept various payment methods including bank transfers (T/T), Letters of Credit
-                                    (L/C), and other secure payment methods. For international orders, we also accept major
-                                    credit cards and online payment platforms.
+                                    We accept various payment methods including UPI, net banking, credit/debit cards through 
+                                    Amazon and Flipkart. For bulk orders, we accept bank transfers (NEFT/RTGS) and other 
+                                    secure payment methods. Contact us for specific payment arrangements.
                                 </div>
                             </div>
                         </div>
@@ -368,9 +365,9 @@
                             </h2>
                             <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Yes, we provide quality certifications for our products. We maintain high quality
-                                    standards and can provide certificates of analysis, material certificates, and other
-                                    quality documentation as required by our clients.
+                                    Yes, all our products are made with food-grade materials and meet quality standards. 
+                                    We maintain ISO certifications and provide material certificates for our stainless steel. 
+                                    All products undergo rigorous quality testing before dispatch.
                                 </div>
                             </div>
                         </div>
@@ -384,9 +381,9 @@
                             </h2>
                             <div id="collapse7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Absolutely! We welcome visits from our clients and business partners. Please schedule an
-                                    appointment in advance so we can arrange a proper tour of our facilities and discuss
-                                    your requirements in detail.
+                                    Absolutely! We welcome visits from our customers and business partners. Please schedule an 
+                                    appointment in advance by calling +91 74288 62447 so we can arrange a proper tour of our 
+                                    facilities in Gorakhpur and discuss your cookware requirements in detail.
                                 </div>
                             </div>
                         </div>
@@ -400,9 +397,10 @@
                             </h2>
                             <div id="collapse8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    We stand behind the quality of our products. We offer warranties against manufacturing
-                                    defects and have a clear return policy for any issues. Please contact us within 7 days
-                                    of delivery for any quality concerns.
+                                    We stand behind the quality of our cookware products. We offer warranties against 
+                                    manufacturing defects and have a clear return policy for any issues. Please contact us 
+                                    within 7 days of delivery for any quality concerns. Amazon and Flipkart orders follow 
+                                    their respective return policies.
                                 </div>
                             </div>
                         </div>
@@ -418,14 +416,11 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h3 class="mb-3 text-white">Still Have Questions?</h3>
-                    <p class="mb-0">Our team is here to help you with any queries about our products, services, or
+                    <p class="mb-0">Our team is here to help you with any queries about our cookware products, services, or
                         business opportunities.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    {{-- <button type="button" class="btn btn-warning btn-lg me-3" onclick="showCallbackRequest()">
-                        <i class="fas fa-phone me-2"></i>Request Callback
-                    </button> --}}
-                    <a href="https://wa.me/919004432488" class="btn btn-success btn-lg" target="_blank">
+                    <a href="https://wa.me/917428862447" class="btn btn-success btn-lg" target="_blank">
                         <i class="fab fa-whatsapp me-2"></i>WhatsApp
                     </a>
                 </div>

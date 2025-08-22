@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Us - Exvora Elite | Premium Stailness Steel Product Product Manufacturers')
+@section('title', 'About Us - Aloware | Premium Tri-Ply Stainless Steel Cookware Manufacturers')
 
 @section('content')
     <!-- Breadcrumb -->
@@ -18,11 +18,11 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <h1 class="mb-3 text-white">About Exvora Elite</h1>
-                    <p class="lead mb-0">Crafting Excellence in Stailness Steel Products Since Our Inception</p>
+                    <h1 class="mb-3 text-white">About Aloware</h1>
+                    <p class="lead mb-0">Crafting Excellence in Every Kitchen with Premium Tri-Ply Cookware</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <i class="fas fa-industry fa-4x text-gold"></i>
+                    <i class="fas fa-utensils fa-4x text-gold"></i>
                 </div>
             </div>
         </div>
@@ -34,36 +34,38 @@
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4">
                     <h2 class="mb-4">Our <span class="text-gold">Story</span></h2>
-                    <p class="lead">Exvora Elite stands as a beacon of excellence in the Stailness Steel manufacturing industry,
-                        proudly based in the heart of India's stailness steel hub - Moradabad, Uttar Pradesh.</p>
+                    <p class="lead">At Aloware, we redefine kitchen experiences with cookware that blends innovation, 
+                        durability and style. Based in Gorakhpur, Uttar Pradesh, we are proud manufacturers of premium 
+                        tri-ply stainless steel cookware.</p>
 
-                    <p>Our journey began with a simple vision: to create premium quality Stailness Steel products that blend
-                        traditional Indian craftsmanship with modern design sensibilities. Today, we have grown into a
-                        trusted name in the industry, serving customers across India and around the world.</p>
+                    <p>Our journey began with a simple vision: to create exceptional cookware that ensures effortless 
+                        cooking, combining safety, efficiency and aesthetic appeal to bring joy to every meal. Today, 
+                        we have established ourselves as a trusted name in the cookware industry, designed for modern 
+                        homes and professional kitchens alike.</p>
 
-                    <p>We specialize in manufacturing, exporting, and supplying a diverse range of Stailness Steel products including
-                        traditional pooja items, modern kitchen accessories, decorative pieces, and custom Stailness Steel solutions.
-                        Our commitment to quality, innovation, and customer satisfaction has made us a preferred choice for
-                        businesses and individuals alike.</p>
+                    <p>We specialize in manufacturing premium tri-ply stainless steel cookware including pressure cookers 
+                        (Classic and Contura series), kadhai collections, fry pans, sauce pans, and tope collections. 
+                        Our products ensure effortless cooking with 3-layer construction featuring stainless steel + 
+                        aluminum core for faster, even heating.</p>
 
                     <div class="row mt-4">
                         <div class="col-6">
                             <div class="text-center">
-                                <h3 class="text-primary-blue mb-2">500+</h3>
+                                <h3 class="text-primary-blue mb-2">20+</h3>
                                 <p class="mb-0">Products</p>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="text-center">
                                 <h3 class="text-primary-blue mb-2">1000+</h3>
-                                <p class="mb-0">Happy Clients</p>
+                                <p class="mb-0">Happy Customers</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
-                    <img src="{{ asset('assets/brand/logo.png') }}" alt="Exvora Elite Manufacturing"
+                    <img src="{{ asset('assets/brand/logo.png') }}" alt="Aloware Cookware Manufacturing"
                         class="img-fluid rounded shadow">
                 </div>
             </div>
@@ -80,10 +82,10 @@
                             <i class="fas fa-bullseye fa-3x text-primary-blue mb-3"></i>
                             <h3>Our Mission</h3>
                         </div>
-                        <p class="text-center">To create exceptional Stailness Steel products that enhance the lives of our customers
-                            while preserving traditional craftsmanship and promoting sustainable manufacturing practices. We
-                            strive to be the bridge between India's rich Stailness Steelworking heritage and the global market's
-                            evolving needs.</p>
+                        <p class="text-center">To create exceptional tri-ply stainless steel cookware that enhances cooking 
+                            experiences while maintaining the highest standards of quality, safety, and innovation. We strive 
+                            to bring joy to every meal through cookware that combines premium craftsmanship with modern 
+                            technology for effortless cooking.</p>
                     </div>
                 </div>
 
@@ -93,10 +95,10 @@
                             <i class="fas fa-eye fa-3x text-gold mb-3"></i>
                             <h3>Our Vision</h3>
                         </div>
-                        <p class="text-center">To become the world's most trusted brand for premium Stailness Steel products,
-                            recognized for our commitment to quality, innovation, and cultural authenticity. We envision a
-                            future where Exvora Elite products are synonymous with excellence in homes and businesses
-                            worldwide.</p>
+                        <p class="text-center">To become the world's most trusted brand for premium tri-ply cookware, 
+                            recognized for our commitment to quality, innovation, and customer satisfaction. We envision 
+                            Aloware products in every modern kitchen, enabling home cooks and professional chefs to create 
+                            culinary masterpieces with confidence and ease.</p>
                     </div>
                 </div>
             </div>
@@ -115,40 +117,40 @@
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4">
                         <div class="mb-3">
-                            <i class="fas fa-gem fa-3x text-primary-blue"></i>
+                            <i class="fas fa-award fa-3x text-primary-blue"></i>
                         </div>
-                        <h5>Quality Excellence</h5>
-                        <p>We never compromise on quality and ensure every product meets the highest standards.</p>
+                        <h5>Premium Quality</h5>
+                        <p>Made with precision and high-quality materials for exceptional performance and durability.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4">
                         <div class="mb-3">
-                            <i class="fas fa-lightbulb fa-3x text-gold"></i>
+                            <i class="fas fa-layer-group fa-3x text-gold"></i>
                         </div>
-                        <h5>Innovation</h5>
-                        <p>Continuously improving our designs and processes to deliver cutting-edge solutions.</p>
+                        <h5>Innovative Design</h5>
+                        <p>Engineered for performance and durability with tri-ply construction for even heat distribution.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4">
                         <div class="mb-3">
-                            <i class="fas fa-handshake fa-3x text-primary-blue"></i>
+                            <i class="fas fa-shield-alt fa-3x text-primary-blue"></i>
                         </div>
-                        <h5>Integrity</h5>
-                        <p>Building trust through honest business practices and transparent communication.</p>
+                        <h5>Sustainable & Safe</h5>
+                        <p>Non-toxic, food-grade materials for a healthier kitchen and environmentally responsible practices.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4">
                         <div class="mb-3">
-                            <i class="fas fa-leaf fa-3x text-gold"></i>
+                            <i class="fas fa-handshake fa-3x text-gold"></i>
                         </div>
-                        <h5>Sustainability</h5>
-                        <p>Committed to environmentally responsible manufacturing and business practices.</p>
+                        <h5>Customer First</h5>
+                        <p>Building trust through honest business practices and exceptional customer service.</p>
                     </div>
                 </div>
             </div>
@@ -160,7 +162,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Our Manufacturing <span>Process</span></h2>
-                <p>From concept to creation - how we bring your ideas to life</p>
+                <p>From concept to creation - how we craft premium tri-ply cookware</p>
             </div>
 
             <div class="row">
@@ -172,9 +174,9 @@
                                 <span class="h4 mb-0">1</span>
                             </div>
                         </div>
-                        <h5 class="text-center mb-3">Design & Planning</h5>
-                        <p class="text-center">Our expert designers work closely with clients to understand requirements and
-                            create detailed specifications for each product.</p>
+                        <h5 class="text-center mb-3">Design & Engineering</h5>
+                        <p class="text-center">Our expert engineers design cookware with ergonomic features and optimal 
+                            heat distribution patterns for superior cooking performance.</p>
                     </div>
                 </div>
 
@@ -187,8 +189,8 @@
                             </div>
                         </div>
                         <h5 class="text-center mb-3">Material Selection</h5>
-                        <p class="text-center">We source only the finest quality raw materials, including brass, copper,
-                            stainless steel, and German silver from trusted suppliers.</p>
+                        <p class="text-center">We use only premium SS 304 food-grade stainless steel interior with 
+                            pure aluminum core and SS 430 magnetic exterior for optimal performance.</p>
                     </div>
                 </div>
 
@@ -200,9 +202,9 @@
                                 <span class="h4 mb-0">3</span>
                             </div>
                         </div>
-                        <h5 class="text-center mb-3">Precision Crafting</h5>
-                        <p class="text-center">Our skilled artisans combine traditional techniques with modern machinery to
-                            create products with exceptional attention to detail.</p>
+                        <h5 class="text-center mb-3">Tri-Ply Construction</h5>
+                        <p class="text-center">Our advanced tri-ply technology bonds three layers together for 
+                            uniform heat distribution without hotspots and energy-efficient cooking.</p>
                     </div>
                 </div>
 
@@ -214,9 +216,9 @@
                                 <span class="h4 mb-0">4</span>
                             </div>
                         </div>
-                        <h5 class="text-center mb-3">Quality Control</h5>
-                        <p class="text-center">Every product undergoes rigorous quality checks to ensure it meets our
-                            stringent standards before leaving our facility.</p>
+                        <h5 class="text-center mb-3">Quality Testing</h5>
+                        <p class="text-center">Every product undergoes rigorous quality checks including heat distribution 
+                            tests, safety valve testing for cookers, and finish quality inspection.</p>
                     </div>
                 </div>
 
@@ -229,8 +231,8 @@
                             </div>
                         </div>
                         <h5 class="text-center mb-3">Finishing & Polish</h5>
-                        <p class="text-center">Our finishing experts apply various techniques including antique finishing,
-                            lacquering, and polishing to enhance product appearance.</p>
+                        <p class="text-center">Professional mirror polishing and brushed finishes enhance both 
+                            appearance and functionality while ensuring easy maintenance.</p>
                     </div>
                 </div>
 
@@ -243,8 +245,8 @@
                             </div>
                         </div>
                         <h5 class="text-center mb-3">Packaging & Delivery</h5>
-                        <p class="text-center">Products are carefully packaged using protective materials and delivered to
-                            customers worldwide through our reliable logistics network.</p>
+                        <p class="text-center">Products are carefully packaged with protective materials and 
+                            delivered through our reliable network including Amazon and Flipkart.</p>
                     </div>
                 </div>
             </div>
@@ -263,7 +265,7 @@
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4 bg-light rounded">
                         <i class="fas fa-certificate fa-3x text-primary-blue mb-3"></i>
-                        <h5>ISO 9001:2015</h5>
+                        <h5>ISO Certified</h5>
                         <p class="mb-0">Quality Management System Certification</p>
                     </div>
                 </div>
@@ -271,24 +273,24 @@
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4 bg-light rounded">
                         <i class="fas fa-award fa-3x text-gold mb-3"></i>
-                        <h5>Export Excellence</h5>
-                        <p class="mb-0">Recognized for outstanding export performance</p>
+                        <h5>Premium Quality</h5>
+                        <p class="mb-0">Recognized for outstanding product quality</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4 bg-light rounded">
                         <i class="fas fa-shield-alt fa-3x text-primary-blue mb-3"></i>
-                        <h5>GST Registered</h5>
-                        <p class="mb-0">GST No: 09EOIPA7259K1ZG</p>
+                        <h5>Food Grade Safe</h5>
+                        <p class="mb-0">Certified food-grade stainless steel materials</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
                     <div class="text-center p-4 bg-light rounded">
                         <i class="fas fa-star fa-3x text-gold mb-3"></i>
-                        <h5>5-Star Rating</h5>
-                        <p class="mb-0">Consistently rated 5 stars by our customers</p>
+                        <h5>Customer Trusted</h5>
+                        <p class="mb-0">Consistently high customer satisfaction ratings</p>
                     </div>
                 </div>
             </div>
@@ -300,7 +302,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Meet Our <span>Team</span></h2>
-                <p>The passionate professionals behind Exvora Elite</p>
+                <p>The passionate professionals behind Aloware</p>
             </div>
 
             <div class="row">
@@ -308,32 +310,32 @@
                     <div class="text-center p-4 bg-white rounded shadow">
                         <img src="{{ asset('images/team/founder.jpg') }}" alt="Founder" class="rounded-circle mb-3"
                             style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Rajesh Kumar</h5>
+                        <h5>Rakesh Kumar</h5>
                         <p class="text-muted">Founder & CEO</p>
-                        <p class="small">With over 20 years of experience in Stailness Steel manufacturing, Rajesh leads our company
-                            with vision and dedication to quality.</p>
+                        <p class="small">With over 15 years of experience in cookware manufacturing, Rakesh leads Aloware 
+                            with vision and dedication to premium quality tri-ply cookware.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="text-center p-4 bg-white rounded shadow">
-                        <img src="{{ asset('images/team/designer.jpg') }}" alt="Head Designer"
+                        <img src="{{ asset('images/team/engineer.jpg') }}" alt="Head Engineer"
                             class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Priya Sharma</h5>
-                        <p class="text-muted">Head Designer</p>
-                        <p class="small">Priya brings creative excellence to our products, blending traditional motifs
-                            with contemporary design trends.</p>
+                        <h5>Anita Sharma</h5>
+                        <p class="text-muted">Chief Engineer</p>
+                        <p class="small">Anita specializes in tri-ply technology and ensures our cookware meets the 
+                            highest performance standards for modern kitchens.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="text-center p-4 bg-white rounded shadow">
-                        <img src="{{ asset('images/team/production.jpg') }}" alt="Production Manager"
+                        <img src="{{ asset('images/team/quality.jpg') }}" alt="Quality Manager"
                             class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Amit Singh</h5>
-                        <p class="text-muted">Production Manager</p>
-                        <p class="small">Amit ensures smooth production operations and maintains our high quality
-                            standards throughout the manufacturing process.</p>
+                        <h5>Suresh Singh</h5>
+                        <p class="text-muted">Quality Assurance Manager</p>
+                        <p class="small">Suresh ensures every Aloware product meets our stringent quality standards 
+                            through comprehensive testing and quality control processes.</p>
                     </div>
                 </div>
             </div>
@@ -345,20 +347,20 @@
         <div class="container">
             <div class="row text-center">
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <h2 class="mb-2 text-white">15+</h2>
+                    <h2 class="mb-2 text-white">10+</h2>
                     <p class="mb-0">Years of Experience</p>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <h2 class="mb-2 text-white">500+</h2>
+                    <h2 class="mb-2 text-white">20+</h2>
                     <p class="mb-0">Product Varieties</p>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <h2 class="mb-2 text-white">25+</h2>
-                    <p class="mb-0">Countries Served</p>
+                    <h2 class="mb-2 text-white">6</h2>
+                    <p class="mb-0">Product Categories</p>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <h2 class="mb-2 text-white">50+</h2>
-                    <p class="mb-0">Skilled Artisans</p>
+                    <h2 class="mb-2 text-white">25+</h2>
+                    <p class="mb-0">Skilled Craftsmen</p>
                 </div>
             </div>
         </div>
@@ -370,15 +372,15 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h3 class="mb-3">Ready to Work With Us?</h3>
-                    <p class="mb-0">Whether you need custom manufacturing, bulk orders, or want to explore our product
-                        range, we're here to help you find the perfect Stailness Steel solutions for your needs.</p>
+                    <p class="mb-0">Whether you need premium cookware for your home kitchen or bulk orders for your 
+                        business, we're here to help you find the perfect tri-ply stainless steel solutions.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="{{ route('contact') }}" class="btn btn-primary btn-lg me-3">
                         <i class="fas fa-envelope me-2"></i>Contact Us
                     </a>
                     <a href="{{ route('products.index') }}" class="btn btn-outline-primary btn-lg">
-                        <i class="fas fa-shopping-bag me-2"></i>View Products
+                        <i class="fas fa-utensils me-2"></i>View Products
                     </a>
                 </div>
             </div>

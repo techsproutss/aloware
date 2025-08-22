@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'All Products - Exvora Elite')
+@section('title', 'All Products - Aloware')
 
 @push('styles')
     <style>
         /* Custom Pagination Styles */
         .pagination {
-            --primary-blue: #2E5A87;
+            --primary-blue: red;
             --gold: #D4A574;
             --white: #FFFFFF;
 
@@ -248,8 +248,9 @@
                 </nav>
                 <div class="row d-flex justify-content-space-between">
                     <div class="col-md-6">
-                        <h1 class="display-4 mb-3">Our Products</h1>
-                        <p class="lead text-muted">Discover our complete collection of Premium Stailness Steel products</p>
+                        <h1 class="display-4 mb-3">Our Cookware Collection</h1>
+                        <p class="lead text-muted">Discover our complete range of premium tri-ply stainless steel cookware
+                        </p>
                     </div>
                     <div class="col-md-6 text-end">
                         <button class="btn btn-outline-dark btn-sm"
@@ -259,8 +260,6 @@
                         </button>
                     </div>
                 </div>
-
-
             </div>
         </div>
 
@@ -276,7 +275,7 @@
                         @if (request()->has('category'))
                             <h5 class="mb-2">Category: <span class="text-primary">{{ request('category') }}</span></h5>
                         @endif
-                        <small class="text-muted">{{ $products->total() }} products found</small>
+                        <small class="text-muted">{{ $products->total() }} cookware products found</small>
                     </div>
                 </div>
             </div>
@@ -294,7 +293,7 @@
                             @else
                                 <div class="placeholder-image" style="height: 250px;">
                                     <div>
-                                        <i class="fas fa-image"></i>
+                                        <i class="fas fa-utensils"></i>
                                         <div>{{ Str::limit($product->name, 25) }}</div>
                                     </div>
                                 </div>
@@ -310,13 +309,17 @@
                                 <span class="badge bg-info position-absolute top-0 start-0 m-3">
                                     <i class="fas fa-layer-group me-1"></i>Variants Available
                                 </span>
+                            @else
+                                <span class="badge bg-success position-absolute top-0 start-0 m-3">
+                                    <i class="fas fa-layer-group me-1"></i>Tri-Ply
+                                </span>
                             @endif
                         </div>
 
                         <div class="card-body d-flex flex-column">
                             <div class="mb-2">
                                 <small class="text-muted">
-                                    <i class="fas fa-tag me-1"></i>{{ $product->category->name ?? 'General' }}
+                                    <i class="fas fa-utensils me-1"></i>{{ $product->category->name ?? 'Cookware' }}
                                 </small>
                                 @if ($product->subCategory)
                                     <small class="text-muted ms-2">
@@ -333,13 +336,28 @@
                                 </p>
                             @endif
 
+                            <!-- Product Features -->
+                            <div class="mb-3">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-success"><i class="fas fa-check me-1"></i>Induction Ready</small>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-success"><i class="fas fa-check me-1"></i>Dishwasher Safe</small>
+                                    </div>
+                                </div>
+                            </div>
+
                             @if ($product->price)
                                 <div class="price mb-3">
-                                    <span class="h5 text-muted text-decoration-line-through ms-2">₹ {{ number_format($product->price, 0) }}</span>
                                     @if ($product->discount > 0)
-                                        <span class="text-danger">
+                                        <span class="h5 text-danger">
                                             ₹ {{ number_format($product->price * (1 - $product->discount / 100), 0) }}
                                         </span>
+                                        <span class="text-muted text-decoration-line-through ms-2">₹
+                                            {{ number_format($product->price, 0) }}</span>
+                                    @else
+                                        <span class="h5 text-primary">₹ {{ number_format($product->price, 0) }}</span>
                                     @endif
                                 </div>
                             @endif
@@ -377,11 +395,12 @@
             @empty
                 <div class="col-12">
                     <div class="no-products-section text-center">
-                        <i class="fas fa-box-open fa-4x text-muted mb-4"></i>
-                        <h3 class="text-muted mb-3">No Products Found</h3>
+                        <i class="fas fa-utensils fa-4x text-muted mb-4"></i>
+                        <h3 class="text-muted mb-3">No Cookware Products Found</h3>
                         @if (isset($query))
-                            <p class="text-muted mb-4">No products found for "<strong>{{ $query }}</strong>". Try
-                                searching with different keywords.</p>
+                            <p class="text-muted mb-4">No cookware products found for
+                                "<strong>{{ $query }}</strong>". Try
+                                searching with different keywords like "pressure cooker", "kadhai", or "tri-ply".</p>
                             <div class="mb-4">
                                 <a href="{{ route('products.index') }}" class="btn btn-primary me-2">
                                     <i class="fas fa-th-large me-2"></i>View All Products
@@ -392,7 +411,8 @@
                                 </button>
                             </div>
                         @else
-                            <p class="text-muted mb-4">We're working on adding more products. Please check back soon!</p>
+                            <p class="text-muted mb-4">We're working on adding more cookware products. Please check back
+                                soon!</p>
                             <a href="{{ route('home') }}" class="btn btn-primary">
                                 <i class="fas fa-home me-2"></i>Back to Home
                             </a>
@@ -428,27 +448,21 @@
                     novalidate>
                     @csrf
                     <div class="modal-body">
-                        <input type="hidden" id="enquiry_product_id" name="product_id" value="{{ $product->id }}">
+                        <input type="hidden" id="enquiry_product_id" name="product_id" value="">
 
                         <!-- Product Information Display -->
                         <div class="alert alert-info mb-4">
                             <div class="row">
                                 <div class="col-md-8">
-                                    <strong>Product: <span
-                                            id="enquiry_product_name">{{ $product->name }}</span></strong><br>
+                                    <strong>Product: <span id="enquiry_product_name">Aloware Cookware</span></strong><br>
                                     <small class="text-muted">
-                                        Price: <span id="enquiry_price">₹
-                                            {{ number_format($product->price ?? 0, 0) }}</span>
-                                        @if ($product->unit)
-                                            / {{ $product->unit }}
-                                        @endif
+                                        Price: <span id="enquiry_price">₹ 0</span>
                                     </small>
                                 </div>
                                 <div class="col-md-4 text-end">
-                                    @if ($product->thumbnail && file_exists(public_path($product->thumbnail)))
-                                        <img src="{{ asset($product->thumbnail) }}" alt="{{ $product->name }}"
-                                            class="img-fluid rounded" style="max-height: 60px;">
-                                    @endif
+                                    <div class="aloware-brand">
+                                        <small class="text-muted">Premium Tri-Ply Cookware</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -465,11 +479,10 @@
                             <div class="col-md-6 mb-3">
                                 <label for="enquiry_unit" class="form-label">Unit</label>
                                 <select class="form-select" id="enquiry_unit" name="unit">
-                                    <option value="{{ $product->unit ?? 'Piece' }}">{{ $product->unit ?? 'Piece' }}
-                                    </option>
+                                    <option value="Piece">Piece</option>
                                     <option value="Set">Set</option>
                                     <option value="Dozen">Dozen</option>
-                                    <option value="Kg">Kg</option>
+                                    <option value="Liter">Liter</option>
                                     <option value="Box">Box</option>
                                     <option value="Carton">Carton</option>
                                 </select>
@@ -494,7 +507,7 @@
                                 <input type="tel" class="form-control" id="enquiry_mobile" name="phone"
                                     placeholder="Enter phone number with country code" required>
                                 <div class="invalid-feedback">Please enter a valid phone number (5-15 digits)</div>
-                                <div class="form-text">Include country code (e.g., +91 9876543210, +1 234-567-8900)</div>
+                                <div class="form-text">Include country code (e.g., +91 7428862447, +1 234-567-8900)</div>
                             </div>
                         </div>
 
@@ -524,7 +537,7 @@
                                 <i class="fas fa-clipboard-list me-1"></i>Additional Requirements
                             </label>
                             <textarea class="form-control" id="enquiry_requirements" name="message" rows="4"
-                                placeholder="Tell us about your specific requirements, delivery location, timeline, etc.">I am interested in {{ $product->name }}. Please send me detailed quotation with best price.</textarea>
+                                placeholder="Tell us about your cookware requirements, delivery location, timeline, etc.">I am interested in Aloware cookware products. Please send me detailed quotation with best price.</textarea>
                         </div>
 
                         <!-- Newsletter Subscription -->
